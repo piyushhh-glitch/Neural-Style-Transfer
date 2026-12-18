@@ -25,6 +25,8 @@ NeuroBrush is a web-based neural style-transfer application that transforms ordi
 
 The application combines a content image with a style reference image using Adaptive Instance Normalization (AdaIN), a pretrained VGG feature encoder, and a learned image decoder.
 
+The application is deployed on an AWS EC2 instance and served publicly through DuckDNS.
+
 **Live demo:** [neurobrush.duckdns.org](https://neurobrush.duckdns.org)
 
 **Repository:** [Neural-Style-Transfer](https://github.com/piyushhh-glitch/Neural-Style-Transfer)
@@ -88,14 +90,12 @@ Content Image + Style Image
 |---|---|
 | Programming language | Python |
 | Web framework | Flask |
-| Forms and validation | Flask-WTF |
 | Deep learning framework | PyTorch |
-| Computer vision models | VGG encoder and learned decoder |
 | Style-transfer method | Adaptive Instance Normalization |
 | Image processing | Pillow and torchvision |
 | Frontend | HTML, CSS, JavaScript, Bootstrap |
 | Production server | Gunicorn |
-| Model execution | CUDA when available, otherwise CPU |
+| Cloud deployment | AWS EC2 |
 
 ## Installation
 
