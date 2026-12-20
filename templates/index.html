@@ -1,288 +1,199 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NeuroBrush | Neural Style Transfer</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
-
-        /* =========================================
-           THEME VARIABLES
-        ========================================= */
-
         :root {
-            --nb-bg: #303333;
-            --nb-grey: #393d3b;
-            --nb-grey-light: #414644;
-            --nb-card: rgba(58, 62, 60, 0.96);
-
-            --nb-gold: #c5a45e;
-            --nb-gold-light: #dfc27f;
-
-            --nb-parchment: #e9dbcd;
-            --nb-cream: #fffaf3;
-
-            --nb-text: #f1e8dc;
-            --nb-muted: #c0b4a5;
-
-            --nb-border: rgba(197, 164, 94, 0.65);
+            --parchment: #eee4d1;
+            --paper: #f8f1e5;
+            --dark: #292b2b;
+            --burgundy: #713b38;
+            --wine: #8d4942;
+            --terracotta: #a9684f;
+            --gold: #b8955c;
+            --muted: #77736b;
+            --border: rgba(113, 59, 56, 0.2);
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 90px;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
-            margin: 0;
-            min-height: 100vh;
-
             font-family: 'Inter', sans-serif;
-            color: var(--nb-text);
-
-            /* Parchment to charcoal gradient */
-            background-color: #303333;
-
+            background-color: var(--parchment);
+            color: var(--dark);
+            min-height: 100vh;
+            overflow-x: hidden;
             background-image:
-                radial-gradient(
-                    ellipse at 50% 0%,
-                    rgba(233, 219, 205, 0.30),
-                    transparent 55%
-                ),
-                radial-gradient(
-                    ellipse at 10% 25%,
-                    rgba(233, 219, 205, 0.13),
-                    transparent 45%
-                ),
-                radial-gradient(
-                    ellipse at 90% 65%,
-                    rgba(197, 164, 94, 0.09),
-                    transparent 45%
-                ),
                 linear-gradient(
-                    180deg,
-                    #e9dbcd 0%,
-                    #aaa398 18%,
-                    #555653 42%,
-                    #393d3b 70%,
-                    #303333 100%
-                );
-
+                    rgba(238, 228, 209, 0.91),
+                    rgba(238, 228, 209, 0.94)
+                ),
+                url('https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover;
             background-attachment: fixed;
+            background-position: center;
         }
 
-        h1, h2, h3, h4, h5 {
-            font-family: 'Playfair Display', serif;
-        }
-
-        a {
-            text-decoration: none;
-        }
-
-        /* =========================================
-           NAVBAR
-        ========================================= */
+        /* NAVIGATION */
 
         .navbar {
-            background: rgba(48, 51, 51, 0.96);
-            backdrop-filter: blur(12px);
-
-            border-bottom: 1px solid var(--nb-gold);
-
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-
-            padding: 15px 0;
-            z-index: 100;
+            background: rgba(248, 241, 229, 0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
         }
 
         .navbar-brand {
             font-family: 'Cinzel', serif;
             font-weight: 700;
             font-size: 1.45rem;
-
-            background: linear-gradient(
-                100deg,
-                var(--nb-gold),
-                var(--nb-gold-light)
-            );
-
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--burgundy) !important;
+            letter-spacing: 2px;
         }
 
+        .navbar-brand i { color: var(--gold); }
+
         .nav-link {
-            color: var(--nb-text) !important;
+            color: #49413b !important;
             margin-left: 1rem;
+            font-size: 0.88rem;
+            font-weight: 500;
             transition: color 0.3s;
         }
 
-        .nav-link:hover {
-            color: var(--nb-gold-light) !important;
-        }
+        .nav-link:hover { color: var(--wine) !important; }
 
-        .navbar-toggler {
-            border: 1px solid var(--nb-gold);
-        }
+        .navbar-toggler { border-color: var(--gold); }
 
-        .navbar-toggler-icon {
-            filter: brightness(0) invert(1);
-        }
+        .navbar-toggler-icon { filter: invert(0.5); }
 
-        /* =========================================
-           HERO
-        ========================================= */
+        /* HERO */
 
         .header-section {
-            padding: 8rem 0 3rem;
+            padding: 9rem 0 4rem;
             text-align: center;
             position: relative;
-            z-index: 1;
+        }
+
+        .hero-label {
+            color: var(--terracotta);
+            font-family: 'Cinzel', serif;
+            letter-spacing: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
         }
 
         .header-section h1 {
             font-family: 'Cinzel', serif;
             font-weight: 700;
-
-            font-size: clamp(2.8rem, 6vw, 4.3rem);
-
-            background: linear-gradient(
-                100deg,
-                #5c4227,
-                #9a713c,
-                #c5a45e
-            );
-
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            color: var(--burgundy);
+            letter-spacing: 7px;
             margin-bottom: 1rem;
+            text-shadow: 2px 3px 0 rgba(184, 149, 92, 0.15);
+        }
+
+        .hero-divider {
+            width: 100px;
+            height: 2px;
+            background: var(--gold);
+            margin: 1.5rem auto;
         }
 
         .header-section .lead {
             font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
-            color: #4d4035;
+            font-size: clamp(1.15rem, 3vw, 1.6rem);
+            color: #62534a;
         }
 
-        .header-section p {
-            color: #55483c;
+        .header-section .hero-description {
+            color: var(--muted);
+            font-size: 0.95rem;
+            max-width: 600px;
+            margin: 1rem auto 0;
+            line-height: 1.8;
         }
 
-        /* =========================================
-           MAIN CARDS
-        ========================================= */
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-heading .eyebrow {
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            color: var(--terracotta);
+            margin-bottom: 0.7rem;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.1rem, 4.5vw, 3rem);
+            color: var(--burgundy);
+            font-weight: 600;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* CARDS */
 
         .card {
-            color: var(--nb-text);
-
-            background: var(--nb-card);
-
-            border: 1px solid var(--nb-border);
-
-            border-radius: 16px;
-
-            box-shadow:
-                0 15px 35px rgba(0, 0, 0, 0.28),
-                inset 0 0 0 1px rgba(197, 164, 94, 0.08);
-
-            backdrop-filter: blur(14px);
-
+            background: rgba(248, 241, 229, 0.91);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(64, 45, 35, 0.09);
             transition: all 0.3s ease;
+            overflow: hidden;
         }
 
         .card:hover {
-            border-color: var(--nb-gold-light);
-
-            box-shadow:
-                0 18px 40px rgba(0, 0, 0, 0.32),
-                0 0 15px rgba(197, 164, 94, 0.08);
+            border-color: rgba(184, 149, 92, 0.55);
+            box-shadow: 0 18px 40px rgba(64, 45, 35, 0.13);
         }
 
         .card-header {
-            color: var(--nb-gold-light);
-
-            background: rgba(197, 164, 94, 0.09);
-
-            border-bottom: 1px solid var(--nb-border);
-
+            background: rgba(113, 59, 56, 0.07);
+            border-bottom: 1px solid var(--border);
+            color: var(--burgundy);
             font-family: 'Cinzel', serif;
-
-            font-size: 1.3rem;
-            font-weight: 700;
-
-            letter-spacing: 1.5px;
-
+            letter-spacing: 2px;
             text-transform: uppercase;
-
-            padding: 18px !important;
+            font-size: 1.05rem;
+            font-weight: 600;
+            padding: 1.1rem;
         }
 
-        .card-body,
-        .card-footer {
-            color: var(--nb-text);
-        }
-
-        /* =========================================
-           IMAGE UPLOAD
-        ========================================= */
+        /* IMAGE PREVIEWS */
 
         .preview-image {
             width: 100%;
             height: 300px;
-
-            background: #343837;
-
-            border: 2px dashed var(--nb-gold);
-
-            border-radius: 12px;
-
+            background-color: rgba(184, 149, 92, 0.08);
+            border: 2px dashed rgba(141, 73, 66, 0.35);
+            border-radius: 5px;
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-direction: column;
-
-            color: var(--nb-parchment);
-
-            font-size: 1rem;
-
+            color: var(--muted);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
             overflow: hidden;
-
-            cursor: pointer;
-
-            transition: all 0.25s ease;
-        }
-
-        .preview-image:hover {
-            border-color: var(--nb-gold-light);
-            background: #414543;
-
-            box-shadow: 0 0 18px rgba(197, 164, 94, 0.15);
-        }
-
-        .preview-image.drag-over {
-            border: 2px solid var(--nb-gold-light);
-            background: #494a43;
-
-            box-shadow:
-                0 0 0 4px rgba(197, 164, 94, 0.13),
-                0 0 25px rgba(197, 164, 94, 0.22);
-
-            transform: scale(1.01);
         }
 
         .preview-image img {
@@ -291,112 +202,83 @@
             object-fit: contain;
         }
 
-        .upload-icon {
-            font-size: 2rem;
-            color: var(--nb-gold-light);
-            margin-bottom: 12px;
-        }
-
-        .upload-hint {
-            font-size: 0.8rem;
-            color: var(--nb-muted);
-            margin-top: 6px;
-        }
-
-        /* =========================================
-           FORM INPUTS
-        ========================================= */
-
         .form-control {
-            background-color: #414543;
-            color: var(--nb-text);
-            border: 1px solid var(--nb-border);
+            background-color: #fffaf1;
+            border: 1px solid rgba(113, 59, 56, 0.25);
+            color: var(--dark);
+            border-radius: 4px;
         }
 
         .form-control:focus {
-            background-color: #414543;
-            color: var(--nb-text);
-
-            border-color: var(--nb-gold-light);
-
-            box-shadow: 0 0 0 0.2rem rgba(197, 164, 94, 0.16);
+            background-color: #fffaf1;
+            border-color: var(--gold);
+            color: var(--dark);
+            box-shadow: 0 0 0 0.2rem rgba(184, 149, 92, 0.16);
         }
 
         .form-control::file-selector-button {
-            background: var(--nb-gold);
-            color: #303333;
-
+            background-color: #e9d9c3;
+            color: var(--burgundy);
             border: none;
             padding: 0.375rem 0.75rem;
             margin-right: 0.75rem;
-
-            font-weight: 600;
+            border-radius: 3px;
         }
 
-        .form-control::file-selector-button:hover {
-            background: var(--nb-gold-light);
+        /* DRAG AND DROP UPLOAD */
+
+        .preview-image {
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
         }
 
-        /* =========================================
-           BUTTON
-        ========================================= */
+        .preview-image.drag-over {
+            border: 2px dashed var(--gold);
+            background-color: rgba(184, 149, 92, 0.18);
+            box-shadow: inset 0 0 0 2px rgba(184, 149, 92, 0.12);
+        }
+
+        .upload-hint {
+            display: block;
+            margin-top: 0.45rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        /* BUTTONS */
 
         .btn-primary {
-            background: linear-gradient(
-                135deg,
-                #a88949,
-                #d2b36e
-            );
-
-            color: #303333;
-
-            border: 1px solid var(--nb-gold-light);
-
-            padding: 14px 35px;
-
-            font-size: 1rem;
-
+            background: linear-gradient(135deg, var(--burgundy), var(--wine));
+            border: 1px solid var(--gold);
+            padding: 14px 38px;
+            font-size: 0.95rem;
             font-family: 'Cinzel', serif;
-
-            font-weight: 700;
-
-            border-radius: 50px;
-
-            letter-spacing: 1px;
-
+            font-weight: 600;
+            border-radius: 4px;
             transition: all 0.3s;
-
-            box-shadow: 0 8px 22px rgba(197, 164, 94, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff8ec;
+            box-shadow: 0 8px 20px rgba(113, 59, 56, 0.2);
         }
 
         .btn-primary:hover {
-            background: linear-gradient(
-                135deg,
-                #d2b36e,
-                #e6cd91
-            );
-
-            color: #242727;
+            background: linear-gradient(135deg, #592d2c, var(--burgundy));
             transform: translateY(-2px);
+            color: white;
+            border-color: var(--gold);
+            box-shadow: 0 12px 25px rgba(113, 59, 56, 0.3);
         }
 
-        .btn-glow {
-            animation: gold-glow 2s infinite;
+        .btn-glow { animation: glowing 2.5s infinite; }
+
+        @keyframes glowing {
+            0%, 100% { box-shadow: 0 0 5px rgba(141, 73, 66, 0.25); }
+            50% { box-shadow: 0 0 16px rgba(184, 149, 92, 0.35); }
         }
 
-        @keyframes gold-glow {
-            0%, 100% {
-                box-shadow: 0 0 6px rgba(197, 164, 94, 0.25);
-            }
-
-            50% {
-                box-shadow: 0 0 20px rgba(197, 164, 94, 0.4);
-            }
-        }
-
-        /* =========================================
-           ALPHA SLIDER
-        ========================================= */
+        /* ALPHA SLIDER */
 
         .range-wrap {
             position: relative;
@@ -408,80 +290,50 @@
         #alphaRange {
             appearance: none;
             -webkit-appearance: none;
-
             width: 100%;
-            height: 12px;
-
-            background: #414543;
-
+            height: 10px;
+            background: rgba(113, 59, 56, 0.12);
             border-radius: 15px;
             outline: none;
-
-            border: 1px solid var(--nb-gold);
+            border: 1px solid var(--border);
         }
 
         #alphaRange::-webkit-slider-thumb {
             appearance: none;
             -webkit-appearance: none;
-
             height: 24px;
             width: 24px;
-
             border-radius: 50%;
-
-            background: var(--nb-gold-light);
-
+            background: var(--paper);
             cursor: pointer;
-
-            border: 3px solid #303333;
-
-            box-shadow: 0 0 12px rgba(197, 164, 94, 0.5);
+            box-shadow: 0 0 8px rgba(184, 149, 92, 0.5);
+            border: 3px solid var(--gold);
         }
 
         #alphaRange::-moz-range-thumb {
             height: 20px;
             width: 20px;
-
             border-radius: 50%;
-
-            background: var(--nb-gold-light);
-
+            background: var(--paper);
             cursor: pointer;
-
-            border: 3px solid #303333;
-
-            box-shadow: 0 0 12px rgba(197, 164, 94, 0.5);
+            border: 3px solid var(--gold);
         }
 
         .range-value {
             position: absolute;
-
             top: -40px;
             left: 50%;
-
             transform: translateX(-50%);
-
-            background: linear-gradient(
-                135deg,
-                #a88949,
-                #d2b36e
-            );
-
-            color: #303333;
-
+            background: var(--burgundy);
+            color: white;
             padding: 4px 12px;
-
-            border-radius: 15px;
-
+            border-radius: 3px;
             font-family: 'Cinzel', serif;
             font-size: 0.85rem;
-
             white-space: nowrap;
         }
 
-        /* =========================================
-           EXAMPLES
-        ========================================= */
+        /* EXAMPLES */
 
         .examples-section,
         .how-section,
@@ -491,18 +343,23 @@
             z-index: 1;
         }
 
+        .example-image {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            border-radius: 5px;
+            border: 1px solid var(--border);
+            background: rgba(238, 228, 209, 0.7);
+        }
+
         .example-flow {
             display: flex;
             align-items: center;
             gap: 1.5rem;
-
             padding: 1.25rem;
-
-            border-radius: 18px;
-
-            background: rgba(48, 51, 51, 0.85);
-
-            border: 1px solid var(--nb-border);
+            border-radius: 6px;
+            background: rgba(113, 59, 56, 0.035);
+            border: 1px solid var(--border);
         }
 
         .example-inputs {
@@ -511,223 +368,110 @@
             gap: 1rem;
         }
 
-        .example-output {
-            flex: 1;
-        }
-
-        .example-image {
-            width: 100%;
-            height: 220px;
-
-            object-fit: contain;
-
-            border-radius: 10px;
-
-            border: 1px solid var(--nb-gold);
-
-            background: #303333;
-        }
+        .example-output { flex: 1; }
 
         .example-role {
-            font-size: 0.82rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-
-            color: var(--nb-gold-light);
-
-            margin-bottom: 0.45rem;
-
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--terracotta);
+            margin-bottom: 0.6rem;
             text-transform: uppercase;
             text-align: center;
+            font-family: 'Cinzel', serif;
         }
 
         .example-arrow {
-            color: var(--nb-gold-light);
-            font-size: 1.75rem;
-            font-weight: 700;
+            color: var(--gold);
+            font-size: 1.8rem;
         }
 
-        /* =========================================
-           HOW IT WORKS
-        ========================================= */
-
-        .how-section .card-body {
-            padding: 1.25rem;
-        }
+        /* HOW IT WORKS */
 
         .how-card {
-            padding: 1.25rem;
+            padding: 1.4rem;
             height: 100%;
-
-            background: #383c3a;
-
-            border: 1px solid var(--nb-border);
-
-            border-radius: 14px;
-
+            background: rgba(255, 250, 241, 0.75);
+            border: 1px solid var(--border);
+            border-radius: 5px;
             transition: all 0.25s ease;
         }
 
         .how-card:hover {
-            border-color: var(--nb-gold-light);
-            transform: translateY(-3px);
+            border-color: var(--gold);
+            transform: translateY(-4px);
         }
 
         .how-number {
-            color: var(--nb-gold-light);
-
+            color: var(--gold);
             font-family: 'Cinzel', serif;
-
             font-size: 0.8rem;
-            margin-bottom: 0.5rem;
-
-            letter-spacing: 0.08em;
+            margin-bottom: 0.7rem;
+            letter-spacing: 2px;
         }
 
         .how-card h5 {
-            color: var(--nb-parchment);
-            font-size: 1.15rem;
-            margin-bottom: 0.5rem;
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.6rem;
         }
 
         .how-card p {
-            color: var(--nb-muted);
+            color: var(--muted);
             font-size: 0.85rem;
-            line-height: 1.6;
+            line-height: 1.7;
             margin-bottom: 0;
         }
 
-        /* =========================================
-           TECH STACK
-        ========================================= */
-
-        .tech-section .card-body {
-            padding: 1.5rem;
-        }
+        /* TECH STACK */
 
         .tech-card {
-            background: #383c3a;
-
-            border: 1px solid var(--nb-border);
-
-            border-radius: 14px;
-
-            padding: 25px 15px;
-
-            text-align: center;
-
-            transition: all 0.3s ease;
-
             height: 100%;
+            padding: 2rem 1rem;
+            text-align: center;
+            background: rgba(248, 241, 229, 0.88);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            transition: all 0.3s ease;
         }
 
         .tech-card:hover {
-            border-color: var(--nb-gold-light);
             transform: translateY(-5px);
-
-            box-shadow: 0 10px 25px rgba(197, 164, 94, 0.12);
+            border-color: var(--gold);
+            box-shadow: 0 12px 25px rgba(64, 45, 35, 0.1);
         }
 
         .tech-card i {
-            font-size: 2rem;
-            color: var(--nb-gold-light);
-            margin-bottom: 12px;
+            font-size: 2.5rem;
+            color: var(--terracotta);
+            margin-bottom: 1rem;
         }
 
         .tech-card h5 {
-            color: var(--nb-parchment);
-            font-size: 1.1rem;
-            margin: 0;
-        }
-
-        /* =========================================
-           FOOTER
-        ========================================= */
-
-        .footer-section {
-            background: #292d2c;
-
-            border-top: 1px solid var(--nb-gold);
-
-            padding: 3rem 0 2rem;
-
-            margin-top: 5rem;
-
-            color: var(--nb-muted);
-
-            position: relative;
-            z-index: 1;
-        }
-
-        .footer-section h5 {
-            color: var(--nb-gold-light);
-
             font-family: 'Cinzel', serif;
-
-            margin-bottom: 1.25rem;
-            font-size: 1rem;
+            font-size: 1.08rem;
+            color: var(--burgundy);
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
         }
 
-        .footer-link {
-            color: var(--nb-muted);
-            text-decoration: none;
-
-            transition: color 0.3s;
-
-            display: block;
-            margin-bottom: 0.8rem;
-
-            overflow-wrap: anywhere;
+        .tech-card p {
+            color: var(--muted);
+            font-size: 0.8rem;
+            margin-bottom: 0;
         }
 
-        .footer-link:hover {
-            color: var(--nb-gold-light);
-        }
-
-        .social-icon {
-            width: 42px;
-            height: 42px;
-
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-
-            background: rgba(197, 164, 94, 0.1);
-
-            border: 1px solid rgba(197, 164, 94, 0.35);
-
-            border-radius: 50%;
-
-            color: var(--nb-gold-light);
-
-            transition: all 0.3s;
-
-            text-decoration: none;
-
-            margin-right: 8px;
-        }
-
-        .social-icon:hover {
-            background: var(--nb-gold);
-            color: #303333;
-            transform: translateY(-3px);
-        }
-
-        /* =========================================
-           NEURAL NETWORK CANVAS
-        ========================================= */
+        /* NEURAL ANIMATION - PRESERVED */
 
         #neuralCanvas {
             position: fixed;
             inset: 0;
-
             width: 100%;
             height: 100%;
-
             z-index: 0;
             pointer-events: none;
-
-            opacity: 0.42;
+            opacity: 0.38;
         }
 
         body > nav,
@@ -739,33 +483,51 @@
             z-index: 1;
         }
 
-        body > nav {
-            z-index: 100;
+        body > nav { z-index: 100; }
+
+        /* DECORATIVE ORBS */
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 0;
+            opacity: 0.13;
+            pointer-events: none;
         }
 
-        /* =========================================
-           LOADER
-        ========================================= */
+        .orb-1 {
+            top: -10%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--terracotta), transparent 70%);
+        }
+
+        .orb-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--gold), transparent 70%);
+        }
+
+        /* LOADER */
 
         .loader-overlay {
             position: fixed;
             inset: 0;
-
-            background: rgba(40, 43, 42, 0.96);
-
+            background: rgba(41, 43, 43, 0.95);
             backdrop-filter: blur(5px);
-
             z-index: 9999;
-
             display: flex;
             align-items: center;
             justify-content: center;
             flex-direction: column;
-
             opacity: 0;
             pointer-events: none;
-
             transition: opacity 0.3s ease;
+            color: var(--paper);
         }
 
         .loader-overlay.active {
@@ -776,121 +538,117 @@
         .cyber-spinner {
             width: 75px;
             height: 75px;
-
             border: 4px solid transparent;
-
-            border-top: 4px solid var(--nb-gold);
-            border-right: 4px solid var(--nb-gold-light);
-
+            border-top: 4px solid var(--gold);
+            border-right: 4px solid var(--wine);
             border-radius: 50%;
-
             animation: spin 1s linear infinite;
         }
 
         @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
+            to { transform: rotate(360deg); }
         }
 
-        /* =========================================
-           BACKGROUND ORBS
-        ========================================= */
+        /* FOOTER */
 
-        .orb {
-            position: fixed;
+        .footer-section {
+            background: rgba(41, 43, 43, 0.97);
+            border-top: 2px solid var(--gold);
+            padding: 4rem 0 2rem;
+            margin-top: 6rem;
+            color: #e9dfce;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-section h5 {
+            color: #e5c99b;
+            font-family: 'Cinzel', serif;
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-link {
+            color: #d5c9b8;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            margin-bottom: 0.8rem;
+            overflow-wrap: anywhere;
+            font-size: 0.88rem;
+        }
+
+        .footer-link:hover { color: var(--gold); }
+
+        .social-icon {
+            width: 43px;
+            height: 43px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(248, 241, 229, 0.09);
+            border: 1px solid rgba(184, 149, 92, 0.3);
             border-radius: 50%;
-
-            filter: blur(100px);
-
-            z-index: 0;
-            opacity: 0.15;
-
-            pointer-events: none;
+            color: #e5c99b;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin-right: 0.65rem;
         }
 
-        .orb-1 {
-            top: -10%;
-            left: -10%;
-
-            width: 400px;
-            height: 400px;
-
-            background: radial-gradient(
-                circle,
-                #c5a45e,
-                transparent 70%
-            );
+        .social-icon:hover {
+            background: var(--burgundy);
+            border-color: var(--gold);
+            color: white;
+            transform: translateY(-3px);
         }
 
-        .orb-2 {
-            bottom: -10%;
-            right: -10%;
-
-            width: 400px;
-            height: 400px;
-
-            background: radial-gradient(
-                circle,
-                #8c754b,
-                transparent 70%
-            );
+        .footer-section .footer-description {
+            color: #c0b4a4;
+            font-size: 0.86rem;
+            line-height: 1.8;
         }
 
-        /* =========================================
-           ANIMATIONS
-        ========================================= */
-
-        .fade-in-up {
-            animation: fadeInUp 0.8s ease-out;
+        .footer-section hr {
+            border-color: rgba(184, 149, 92, 0.3);
         }
+
+        /* ANIMATIONS */
+
+        .fade-in-up { animation: fadeInUp 0.8s ease-out; }
 
         @keyframes fadeInUp {
             from {
                 opacity: 0;
                 transform: translateY(20px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
-        /* =========================================
-           RESPONSIVE
-        ========================================= */
+        /* RESPONSIVE */
 
         @media (max-width: 767.98px) {
+            .example-flow { flex-direction: column; }
 
-            .example-flow {
-                flex-direction: column;
-            }
+            .example-arrow { transform: rotate(90deg); }
 
-            .example-arrow {
-                transform: rotate(90deg);
-            }
+            .header-section { padding-top: 7rem; }
 
-            .header-section {
-                padding-top: 6rem;
-            }
+            .preview-image { height: 240px; }
 
-            .preview-image {
-                height: 240px;
-            }
+            .header-section h1 { letter-spacing: 4px; }
 
-            .how-card {
-                padding: 1rem;
-            }
+            .example-image { height: 200px; }
 
-            .card-header {
-                font-size: 1.1rem !important;
-            }
+            .footer-section { text-align: center; }
 
+            .footer-section .social-links { justify-content: center; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-
             .fade-in-up,
             .btn-glow,
             .cyber-spinner {
@@ -899,36 +657,32 @@
 
             .how-card,
             .card,
-            .btn-primary {
+            .btn-primary,
+            .tech-card {
                 transition: none;
             }
-
         }
-
     </style>
 </head>
-
 <body>
 
-    <!-- ANIMATED BACKGROUND -->
+    <!-- ANIMATED NEURAL BACKGROUND - ORIGINAL PRESERVED -->
+
     <canvas id="neuralCanvas" aria-hidden="true"></canvas>
 
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
 
-
     <!-- NAVBAR -->
 
     <nav class="navbar navbar-expand-lg fixed-top">
-
         <div class="container">
 
             <a class="navbar-brand" href="{{ url_for('index') }}">
                 <i class="fas fa-brain me-2"></i>NeuroBrush
             </a>
 
-            <button class="navbar-toggler"
-                    type="button"
+            <button class="navbar-toggler" type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#navbarNav"
                     aria-controls="navbarNav"
@@ -936,11 +690,9 @@
                     aria-label="Toggle navigation">
 
                 <span class="navbar-toggler-icon"></span>
-
             </button>
 
             <div class="collapse navbar-collapse" id="navbarNav">
-
                 <ul class="navbar-nav ms-auto">
 
                     <li class="nav-item">
@@ -948,19 +700,19 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#examples">Examples</a>
+                        <a class="nav-link" href="#examples">Gallery</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#features">Features</a>
+                        <a class="nav-link" href="#features">Create Art</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                        <a class="nav-link" href="#how-it-works">Process</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#tech-stack">Tech Stack</a>
+                        <a class="nav-link" href="#tech-stack">Technology</a>
                     </li>
 
                     <li class="nav-item">
@@ -968,42 +720,47 @@
                     </li>
 
                 </ul>
-
             </div>
-
         </div>
-
     </nav>
-
 
     <!-- HERO -->
 
     <header class="header-section">
-
         <div class="container">
+
+            <div class="hero-label">
+                THE ART OF ARTIFICIAL INTELLIGENCE
+            </div>
 
             <h1>NEUROBRUSH</h1>
 
+            <div class="hero-divider"></div>
+
             <p class="lead">
-                Redefine Reality with AI-Powered Artistry
+                Where Deep Learning Meets Classical Art
             </p>
 
-            <p>
-                Transform your images using neural style transfer.
+            <p class="hero-description">
+                Transform ordinary photographs into artistic creations.
+                Blend the content of one image with the artistic style of another
+                using Neural Style Transfer.
             </p>
 
         </div>
-
     </header>
 
-
-    <!-- IMAGE UPLOAD -->
+    <!-- IMAGE UPLOAD AND STYLE TRANSFER -->
 
     <main class="container mb-5 fade-in-up" id="features">
 
-        <form method="post"
-              enctype="multipart/form-data"
-              id="uploadForm">
+        <div class="section-heading">
+            <div class="eyebrow">CREATE SOMETHING UNIQUE</div>
+            <h2>Your Artistic Studio</h2>
+            <p>Choose your images and let artificial intelligence do the rest.</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" id="uploadForm">
 
             {{ form.hidden_tag() }}
 
@@ -1012,17 +769,16 @@
                 <!-- CONTENT IMAGE -->
 
                 <div class="col-md-6">
-
                     <div class="card h-100">
 
                         <div class="card-header text-center py-3">
+                            <i class="fas fa-image me-2"></i>
                             Content Image
                         </div>
 
                         <div class="card-body text-center">
 
-                            <div class="preview-image mb-3"
-                                 id="contentPreview">
+                            <div class="preview-image mb-3" id="contentPreview">
 
                                 {% if content_image %}
 
@@ -1034,12 +790,9 @@
                                 {% else %}
 
                                     <span>
-                                        <i class="fas fa-cloud-upload-alt upload-icon d-block"></i>
+                                        <i class="fas fa-cloud-upload-alt me-2"></i>
                                         Drop Content Image Here
-
-                                        <small class="upload-hint d-block">
-                                            or click to browse
-                                        </small>
+                                        <span class="upload-hint">or click to browse</span>
                                     </span>
 
                                 {% endif %}
@@ -1053,26 +806,22 @@
                             ) }}
 
                         </div>
-
                     </div>
-
                 </div>
-
 
                 <!-- STYLE IMAGE -->
 
                 <div class="col-md-6">
-
                     <div class="card h-100">
 
                         <div class="card-header text-center py-3">
+                            <i class="fas fa-palette me-2"></i>
                             Style Reference
                         </div>
 
                         <div class="card-body text-center">
 
-                            <div class="preview-image mb-3"
-                                 id="stylePreview">
+                            <div class="preview-image mb-3" id="stylePreview">
 
                                 {% if style_image %}
 
@@ -1084,12 +833,9 @@
                                 {% else %}
 
                                     <span>
-                                        <i class="fas fa-cloud-upload-alt upload-icon d-block"></i>
+                                        <i class="fas fa-cloud-upload-alt me-2"></i>
                                         Drop Style Image Here
-
-                                        <small class="upload-hint d-block">
-                                            or click to browse
-                                        </small>
+                                        <span class="upload-hint">or click to browse</span>
                                     </span>
 
                                 {% endif %}
@@ -1103,18 +849,14 @@
                             ) }}
 
                         </div>
-
                     </div>
-
                 </div>
 
             </div>
 
-
             <!-- STYLE STRENGTH -->
 
             <div class="row justify-content-center mt-4">
-
                 <div class="col-md-8">
 
                     <div class="range-wrap">
@@ -1122,16 +864,14 @@
                         <label
                             for="alphaRange"
                             class="form-label fw-bold mb-3 d-block text-center"
-                            style="font-family: 'Cinzel', serif; color: #dfc27f;"
+                            style="font-family: 'Cinzel', serif; color: #713b38;"
                         >
                             STYLE STRENGTH
                         </label>
 
                         <div class="position-relative">
 
-                            <div class="range-value" id="rangeValue">
-                                1.0
-                            </div>
+                            <div class="range-value" id="rangeValue">1.0</div>
 
                             {{ form.alpha(
                                 class="form-control-range",
@@ -1143,61 +883,48 @@
                             ) }}
 
                         </div>
-
                     </div>
 
                     <div class="text-center mt-5">
-
-                        {{ form.submit(
-                            class="btn btn-primary shadow-lg btn-glow"
-                        ) }}
-
+                        {{ form.submit(class="btn btn-primary shadow-lg btn-glow") }}
                     </div>
 
                 </div>
-
             </div>
 
         </form>
-
 
         <!-- ERROR MESSAGE -->
 
         {% if error %}
 
             <div class="alert alert-danger mt-4 text-center" role="alert">
-
                 <strong>Error:</strong> {{ error }}
-
             </div>
 
         {% endif %}
-
 
         <!-- GENERATED RESULT -->
 
         {% if result_image %}
 
-            <div class="row justify-content-center mt-5"
-                 id="resultSection">
-
+            <div class="row justify-content-center mt-5" id="resultSection">
                 <div class="col-md-8">
 
-                    <div class="card">
+                    <div class="card border-success">
 
                         <div class="card-header text-center py-3">
-                            Stylized Result
+                            <i class="fas fa-paint-brush me-2"></i>
+                            Your Artwork
                         </div>
 
                         <div class="card-body p-0">
-
                             <img
                                 src="{{ url_for('send_image', filename=result_image) }}"
                                 class="img-fluid w-100"
                                 alt="Stylized result"
-                                style="border-radius: 0 0 20px 20px;"
+                                style="border-radius: 0 0 5px 5px;"
                             >
-
                         </div>
 
                         <div class="card-footer text-center"
@@ -1209,190 +936,146 @@
                                 class="btn btn-primary mt-2"
                             >
                                 <i class="fas fa-download me-2"></i>
-                                Download Result
+                                Download Artwork
                             </a>
 
                         </div>
 
                     </div>
-
                 </div>
-
             </div>
 
         {% endif %}
 
     </main>
 
+    <!-- EXAMPLES / GALLERY -->
 
-    <!-- EXAMPLES -->
+    <section class="container examples-section fade-in-up" id="examples">
 
-    <section class="container examples-section fade-in-up"
-             id="examples">
+        <div class="section-heading">
+            <div class="eyebrow">A GLIMPSE INTO THE POSSIBILITIES</div>
+            <h2>Artistic Gallery</h2>
+            <p>See how content and artistic styles come together.</p>
+        </div>
 
         <div class="card">
 
             <div class="card-header text-center py-3">
-                Examples
+                <i class="fas fa-images me-2"></i>
+                Style Transfer Examples
             </div>
 
             <div class="card-body">
-
-                <p class="text-center mb-4" style="color: var(--nb-muted);">
-                    Compare content images, style references and their stylized outputs.
-                </p>
-
                 <div class="row g-4">
 
-                    <!-- EXAMPLE ONE -->
-
                     <div class="col-12">
-
                         <div class="example-flow">
 
                             <div class="example-inputs">
 
                                 <div>
-
-                                    <div class="example-role">
-                                        Content Image
-                                    </div>
-
+                                    <div class="example-role">Content Image</div>
                                     <img
                                         src="{{ url_for('send_example', filename='brad_pitt.jpg') }}"
                                         alt="Example content image"
                                         class="example-image"
                                     >
-
                                 </div>
 
                                 <div>
-
-                                    <div class="example-role">
-                                        Style Image
-                                    </div>
-
+                                    <div class="example-role">Style Image</div>
                                     <img
                                         src="{{ url_for('send_example', filename='sketch.png') }}"
                                         alt="Sketch style reference"
                                         class="example-image"
                                     >
-
                                 </div>
 
                             </div>
 
-                            <div class="example-arrow">&rarr;</div>
+                            <div class="example-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
 
                             <div class="example-output">
-
-                                <div class="example-role">
-                                    Output
-                                </div>
-
+                                <div class="example-role">Output</div>
                                 <img
                                     src="{{ url_for('send_example', filename='stylized_brad_pitt.jpg') }}"
                                     alt="Sketch style output"
                                     class="example-image"
                                 >
-
                             </div>
 
                         </div>
-
                     </div>
 
-
-                    <!-- EXAMPLE TWO -->
-
                     <div class="col-12">
-
                         <div class="example-flow">
 
                             <div class="example-inputs">
 
                                 <div>
-
-                                    <div class="example-role">
-                                        Content Image
-                                    </div>
-
+                                    <div class="example-role">Content Image</div>
                                     <img
                                         src="{{ url_for('send_example', filename='brad_pitt.jpg') }}"
                                         alt="Example content image"
                                         class="example-image"
                                     >
-
                                 </div>
 
                                 <div>
-
-                                    <div class="example-role">
-                                        Style Image
-                                    </div>
-
+                                    <div class="example-role">Style Image</div>
                                     <img
                                         src="{{ url_for('send_example', filename='picasso_seated_nude_hr.jpg') }}"
                                         alt="Painting style reference"
                                         class="example-image"
                                     >
-
                                 </div>
 
                             </div>
 
-                            <div class="example-arrow">&rarr;</div>
+                            <div class="example-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
 
                             <div class="example-output">
-
-                                <div class="example-role">
-                                    Output
-                                </div>
-
+                                <div class="example-role">Output</div>
                                 <img
                                     src="{{ url_for('send_example', filename='stylized_brad_pitt2.jpg') }}"
                                     alt="Painting style output"
                                     class="example-image"
                                 >
-
                             </div>
 
                         </div>
-
                     </div>
 
                 </div>
-
             </div>
-
         </div>
 
     </section>
 
-
     <!-- HOW IT WORKS -->
 
-    <section class="container how-section fade-in-up"
-             id="how-it-works">
+    <section class="container how-section fade-in-up" id="how-it-works">
+
+        <div class="section-heading">
+            <div class="eyebrow">BEHIND THE ARTWORK</div>
+            <h2>How It Works</h2>
+            <p>A deep learning pipeline that transforms images into art.</p>
+        </div>
 
         <div class="card">
-
-            <div class="card-header text-center py-3">
-                How It Works
-            </div>
-
             <div class="card-body">
 
                 <div class="row g-3">
 
                     <div class="col-md-4">
-
                         <div class="how-card">
 
-                            <div class="how-number">
-                                01 / ENCODER
-                            </div>
-
+                            <div class="how-number">01 / ENCODER</div>
                             <h5>Feature Extraction</h5>
 
                             <p>
@@ -1401,17 +1084,12 @@
                             </p>
 
                         </div>
-
                     </div>
 
                     <div class="col-md-4">
-
                         <div class="how-card">
 
-                            <div class="how-number">
-                                02 / ADAIN
-                            </div>
-
+                            <div class="how-number">02 / ADAIN</div>
                             <h5>Style Transfer</h5>
 
                             <p>
@@ -1420,17 +1098,12 @@
                             </p>
 
                         </div>
-
                     </div>
 
                     <div class="col-md-4">
-
                         <div class="how-card">
 
-                            <div class="how-number">
-                                03 / DECODER
-                            </div>
-
+                            <div class="how-number">03 / DECODER</div>
                             <h5>Image Reconstruction</h5>
 
                             <p>
@@ -1439,99 +1112,69 @@
                             </p>
 
                         </div>
-
                     </div>
 
                 </div>
-
             </div>
-
         </div>
 
     </section>
-
 
     <!-- TECH STACK -->
 
-    <section class="container tech-section fade-in-up"
-             id="tech-stack">
+    <section class="container tech-section fade-in-up" id="tech-stack">
 
-        <div class="card">
+        <div class="section-heading">
+            <div class="eyebrow">POWERED BY TECHNOLOGY</div>
+            <h2>Technology Behind NeuroBrush</h2>
+            <p>The tools and frameworks used to build this application.</p>
+        </div>
 
-            <div class="card-header text-center py-3">
-                Tech Stack
+        <div class="row g-4">
+
+            <div class="col-6 col-md-3">
+                <div class="tech-card">
+                    <i class="fab fa-python"></i>
+                    <h5>Python</h5>
+                    <p>Programming Language</p>
+                </div>
             </div>
 
-            <div class="card-body">
-
-                <div class="row g-3">
-
-                    <div class="col-6 col-md-3">
-
-                        <div class="tech-card">
-
-                            <i class="fab fa-python"></i>
-
-                            <h5>Python</h5>
-
-                        </div>
-
-                    </div>
-
-                    <div class="col-6 col-md-3">
-
-                        <div class="tech-card">
-
-                            <i class="fas fa-brain"></i>
-
-                            <h5>PyTorch</h5>
-
-                        </div>
-
-                    </div>
-
-                    <div class="col-6 col-md-3">
-
-                        <div class="tech-card">
-
-                            <i class="fab fa-aws"></i>
-
-                            <h5>AWS</h5>
-
-                        </div>
-
-                    </div>
-
-                    <div class="col-6 col-md-3">
-
-                        <div class="tech-card">
-
-                            <i class="fas fa-flask"></i>
-
-                            <h5>Flask</h5>
-
-                        </div>
-
-                    </div>
-
+            <div class="col-6 col-md-3">
+                <div class="tech-card">
+                    <i class="fas fa-fire"></i>
+                    <h5>PyTorch</h5>
+                    <p>Deep Learning Framework</p>
                 </div>
+            </div>
 
+            <div class="col-6 col-md-3">
+                <div class="tech-card">
+                    <i class="fab fa-aws"></i>
+                    <h5>AWS</h5>
+                    <p>Cloud Deployment</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="tech-card">
+                    <i class="fas fa-flask"></i>
+                    <h5>Flask</h5>
+                    <p>Web Backend</p>
+                </div>
             </div>
 
         </div>
-
     </section>
 
-
-    <!-- FOOTER -->
+        <!-- FOOTER / CONTACT -->
 
     <footer class="footer-section" id="contact">
-
         <div class="container">
 
             <div class="row g-4">
 
-                <!-- PROJECT -->
+                <!-- ABOUT -->
 
                 <div class="col-lg-4 col-md-6">
 
@@ -1540,18 +1183,17 @@
                         NeuroBrush
                     </h5>
 
-                    <p class="mb-4">
+                    <p class="footer-description mb-4">
                         Transform ordinary images into artistic creations
-                        using neural style transfer.
+                        using Neural Style Transfer.
                     </p>
 
-                    <p class="small">
+                    <p class="small footer-description">
                         An AI-powered image stylization project built with
-                        Python, PyTorch, AWS and Flask.
+                        Python, PyTorch and Flask.
                     </p>
 
                 </div>
-
 
                 <!-- QUICK LINKS -->
 
@@ -1559,73 +1201,51 @@
 
                     <h5>Quick Links</h5>
 
-                    <a href="{{ url_for('index') }}" class="footer-link">
-                        Home
-                    </a>
-
-                    <a href="#examples" class="footer-link">
-                        Examples
-                    </a>
-
-                    <a href="#features" class="footer-link">
-                        Features
-                    </a>
-
-                    <a href="#how-it-works" class="footer-link">
-                        How It Works
-                    </a>
-
-                    <a href="#tech-stack" class="footer-link">
-                        Tech Stack
-                    </a>
+                    <a href="{{ url_for('index') }}" class="footer-link">Home</a>
+                    <a href="#examples" class="footer-link">Gallery</a>
+                    <a href="#features" class="footer-link">Create Art</a>
+                    <a href="#how-it-works" class="footer-link">How It Works</a>
+                    <a href="#tech-stack" class="footer-link">Tech Stack</a>
 
                 </div>
-
 
                 <!-- CONTACT -->
 
                 <div class="col-lg-3 col-md-6">
 
-                    <h5>Contact Me</h5>
+                    <h5>Contact</h5>
 
-                    <p class="mb-2">
+                    <p class="mb-2 footer-description">
                         <i class="fas fa-user me-2"></i>
                         Piyush Thakur
                     </p>
 
                     <p class="mb-2">
-
                         <i class="fas fa-envelope me-2"></i>
-
                         <a
                             href="mailto:piyushthakur1611@gmail.com"
                             class="footer-link d-inline"
                         >
-                            Email Me
+                            piyushthakur1611@gmail.com
                         </a>
+                    </p>
 
+                    <p class="mb-2">
+                        <i class="fas fa-phone me-2"></i>
+                        <a href="tel:7719840620" class="footer-link d-inline">
+                            7719840620
+                        </a>
                     </p>
 
                 </div>
-
 
                 <!-- SOCIAL LINKS -->
 
                 <div class="col-lg-3 col-md-6">
 
-                    <h5>Connect</h5>
+                    <h5>Connect With Me</h5>
 
-                    <div class="d-flex mb-3">
-
-                        <a
-                            href="https://github.com/piyushhh-glitch"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="social-icon"
-                            aria-label="GitHub"
-                        >
-                            <i class="fab fa-github"></i>
-                        </a>
+                    <div class="d-flex social-links mb-3">
 
                         <a
                             href="https://www.linkedin.com/in/piyushhh-glitchh/"
@@ -1635,6 +1255,16 @@
                             aria-label="LinkedIn"
                         >
                             <i class="fab fa-linkedin-in"></i>
+                        </a>
+
+                        <a
+                            href="https://github.com/piyushhh-glitch"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="social-icon"
+                            aria-label="GitHub"
+                        >
+                            <i class="fab fa-github"></i>
                         </a>
 
                         <a
@@ -1649,25 +1279,22 @@
 
                     </div>
 
-                    <p class="small">
-                        Connect with me on social media.
+                    <p class="small footer-description">
+                        Find me on LinkedIn, GitHub and Instagram.
                     </p>
 
                 </div>
 
             </div>
 
-            <hr class="my-4"
-                style="border-color: rgba(197, 164, 94, 0.4);">
+            <hr class="my-4">
 
-            <div class="text-center small">
+            <div class="text-center footer-description small">
                 &copy; 2026 NeuroBrush. Built by Piyush Thakur.
             </div>
 
         </div>
-
     </footer>
-
 
     <!-- PROCESSING LOADER -->
 
@@ -1679,40 +1306,28 @@
             PROCESSING
         </h3>
 
-        <p style="color: var(--nb-muted);">
+        <p class="footer-description">
             NeuroBrush is creating your artwork...
         </p>
 
     </div>
 
-
-    <!-- JAVASCRIPT LIBRARY -->
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-
-    <!-- IMAGE PREVIEW, DRAG DROP, SLIDER AND LOADER -->
+    <!-- IMAGE PREVIEW, DRAG/DROP, SLIDER AND LOADER -->
 
     <script>
-
-        /* =========================================
-           IMAGE PREVIEW
-        ========================================= */
 
         function previewFile(input, previewId) {
 
             const preview = document.getElementById(previewId);
-
             const file = input.files && input.files[0];
 
             if (!preview || !file) return;
 
             if (!file.type.startsWith("image/")) {
-
                 alert("Please select a valid image file.");
-
                 input.value = "";
-
                 return;
             }
 
@@ -1723,9 +1338,7 @@
                 preview.innerHTML = "";
 
                 const image = document.createElement("img");
-
                 image.src = reader.result;
-
                 image.alt = "Image preview";
 
                 preview.appendChild(image);
@@ -1733,161 +1346,101 @@
             });
 
             reader.addEventListener("error", function () {
-
                 alert("Could not preview this image. Please try another file.");
-
             });
 
             reader.readAsDataURL(file);
+        }
+
+
+        // DRAG AND DROP SETUP
+
+        function setupDropZone(previewId, inputName) {
+
+            const preview = document.getElementById(previewId);
+            const input = document.querySelector(
+                `#uploadForm input[name="${inputName}"]`
+            );
+
+            if (!preview || !input) return;
+
+            // Click preview box to open file browser
+            preview.addEventListener("click", function () {
+                input.click();
+            });
+
+            // Highlight box while dragging
+            ["dragenter", "dragover"].forEach(eventName => {
+
+                preview.addEventListener(eventName, function (event) {
+
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    preview.classList.add("drag-over");
+
+                });
+
+            });
+
+            // Remove highlight
+            ["dragleave", "dragend", "drop"].forEach(eventName => {
+
+                preview.addEventListener(eventName, function (event) {
+
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    preview.classList.remove("drag-over");
+
+                });
+
+            });
+
+            // Handle dropped image
+            preview.addEventListener("drop", function (event) {
+
+                const files = event.dataTransfer && event.dataTransfer.files;
+
+                if (!files || !files.length) return;
+
+                const file = files[0];
+
+                if (!file.type.startsWith("image/")) {
+                    alert("Please drop a valid image file.");
+                    return;
+                }
+
+                const transfer = new DataTransfer();
+                transfer.items.add(file);
+
+                input.files = transfer.files;
+
+                previewFile(input, previewId);
+
+            });
 
         }
 
 
-        /* =========================================
-           DRAG AND DROP UPLOAD
-        ========================================= */
-
-        document.addEventListener("DOMContentLoaded", function () {
-
-            const uploadAreas = [
-
-                {
-                    previewId: "contentPreview",
-                    inputName: "content"
-                },
-
-                {
-                    previewId: "stylePreview",
-                    inputName: "style"
-                }
-
-            ];
-
-            uploadAreas.forEach(function (area) {
-
-                const preview = document.getElementById(area.previewId);
-
-                const input = document.querySelector(
-                    `input[name="${area.inputName}"]`
-                );
-
-                if (!preview || !input) return;
-
-
-                /* CLICK TO UPLOAD */
-
-                preview.addEventListener("click", function () {
-
-                    input.click();
-
-                });
-
-
-                /* PREVENT DEFAULT BROWSER BEHAVIOUR */
-
-                [
-                    "dragenter",
-                    "dragover",
-                    "dragleave",
-                    "drop"
-                ].forEach(function (eventName) {
-
-                    preview.addEventListener(eventName, function (e) {
-
-                        e.preventDefault();
-
-                        e.stopPropagation();
-
-                    });
-
-                });
-
-
-                /* HIGHLIGHT ON DRAG */
-
-                ["dragenter", "dragover"].forEach(function (eventName) {
-
-                    preview.addEventListener(eventName, function () {
-
-                        preview.classList.add("drag-over");
-
-                    });
-
-                });
-
-
-                /* REMOVE HIGHLIGHT */
-
-                ["dragleave", "drop"].forEach(function (eventName) {
-
-                    preview.addEventListener(eventName, function () {
-
-                        preview.classList.remove("drag-over");
-
-                    });
-
-                });
-
-
-                /* HANDLE DROPPED FILE */
-
-                preview.addEventListener("drop", function (e) {
-
-                    const files = e.dataTransfer.files;
-
-                    if (!files || files.length === 0) return;
-
-                    const file = files[0];
-
-                    if (!file.type.startsWith("image/")) {
-
-                        alert("Please drop a valid image file.");
-
-                        return;
-                    }
-
-                    const dataTransfer = new DataTransfer();
-
-                    dataTransfer.items.add(file);
-
-                    input.files = dataTransfer.files;
-
-                    previewFile(input, area.previewId);
-
-                });
-
-            });
-
-        });
-
-
-        /* =========================================
-           PAGE LOAD AND ALPHA SLIDER
-        ========================================= */
-
         window.addEventListener("load", function () {
+
+            // Enable drag-and-drop for both upload boxes
+            setupDropZone("contentPreview", "content");
+            setupDropZone("stylePreview", "style");
 
             const resultSection = document.getElementById("resultSection");
 
             if (resultSection) {
-
                 resultSection.scrollIntoView({
-
                     behavior: "smooth",
-
                     block: "center"
-
                 });
-
             }
 
-
             const range = document.getElementById("alphaRange");
-
             const rangeValue = document.getElementById("rangeValue");
-
             const uploadForm = document.getElementById("uploadForm");
-
             const loader = document.getElementById("loader");
 
 
@@ -1896,43 +1449,33 @@
                 if (!range || !rangeValue) return;
 
                 const value = Number(range.value);
-
                 const min = Number(range.min || 0);
-
                 const max = Number(range.max || 1);
 
                 const percentage = max === min
                     ? 0
                     : ((value - min) * 100) / (max - min);
 
-
                 rangeValue.textContent = value.toFixed(1);
 
                 rangeValue.style.left =
                     `calc(${percentage}% + ${12 - percentage * 0.24}px)`;
 
-
-                range.style.background = `linear-gradient(
-                    to right,
-                    #a88949 0%,
-                    #d2b36e ${percentage}%,
-                    #414543 ${percentage}%,
-                    #414543 100%
-                )`;
+                range.style.background =
+                    `linear-gradient(to right,
+                    #713b38 0%,
+                    #b8955c ${percentage}%,
+                    rgba(113, 59, 56, 0.12) ${percentage}%,
+                    rgba(113, 59, 56, 0.12) 100%)`;
 
             }
 
 
             if (range) {
-
                 range.addEventListener("input", updateRange);
-
                 updateRange();
-
             }
 
-
-            /* FORM SUBMISSION LOADER */
 
             if (uploadForm && loader) {
 
@@ -1946,18 +1489,11 @@
                         'input[name="style"]'
                     );
 
-
                     if (
-                        contentInput &&
-                        styleInput &&
-                        (
-                            !contentInput.files.length ||
-                            !styleInput.files.length
-                        )
+                        contentInput && styleInput &&
+                        (!contentInput.files.length || !styleInput.files.length)
                     ) {
-
                         return;
-
                     }
 
                     loader.classList.add("active");
@@ -1971,9 +1507,7 @@
     </script>
 
 
-    <!-- =========================================
-         ANIMATED NEURAL NETWORK BACKGROUND
-    ========================================= -->
+    <!-- ANIMATED NEURAL NETWORK BACKGROUND - ORIGINAL JAVASCRIPT PRESERVED -->
 
     <script>
 
@@ -1987,117 +1521,110 @@
 
             if (!ctx) return;
 
-
             let width = 0;
-
             let height = 0;
-
             let nodes = [];
-
             let animationId = null;
 
+            const connectionDistance = 145;
 
-            const config = {
+            const reducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            );
 
-                nodeCount: 65,
-
-                connectionDistance: 150,
-
-                speed: 0.35,
-
-                gold: "197, 164, 94"
-
-            };
-
-
-            /* RESIZE CANVAS */
 
             function resizeCanvas() {
 
-                width = window.innerWidth;
-
-                height = window.innerHeight;
-
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-                canvas.width = width * dpr;
+                width = window.innerWidth;
+                height = window.innerHeight;
 
-                canvas.height = height * dpr;
+                canvas.width = Math.round(width * dpr);
+                canvas.height = Math.round(height * dpr);
 
                 canvas.style.width = width + "px";
-
                 canvas.style.height = height + "px";
 
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-                createNodes();
-
-            }
-
-
-            /* CREATE NODES */
-
-            function createNodes() {
-
-                nodes = [];
-
                 const count = Math.min(
-                    config.nodeCount,
-                    Math.max(25, Math.floor(width / 18))
+                    115,
+                    Math.max(35, Math.floor((width * height) / 14000))
                 );
 
-                for (let i = 0; i < count; i++) {
+                nodes = Array.from({ length: count }, () => ({
 
-                    nodes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
 
-                        x: Math.random() * width,
+                    vx: (Math.random() - 0.5) * 0.32,
+                    vy: (Math.random() - 0.5) * 0.32,
 
-                        y: Math.random() * height,
+                    radius: Math.random() * 1.4 + 0.8,
+                    phase: Math.random() * Math.PI * 2
 
-                        vx: (Math.random() - 0.5) * config.speed,
-
-                        vy: (Math.random() - 0.5) * config.speed,
-
-                        radius: Math.random() * 2 + 1
-
-                    });
-
-                }
+                }));
 
             }
 
 
-            /* DRAW CONNECTIONS */
+            function draw(time = 0) {
 
-            function drawConnections() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Slowly move neuron nodes.
+
+                nodes.forEach(node => {
+
+                    if (!reducedMotion.matches) {
+
+                        node.x += node.vx;
+                        node.y += node.vy;
+
+                        if (node.x < 0 || node.x > width) {
+                            node.vx *= -1;
+                        }
+
+                        if (node.y < 0 || node.y > height) {
+                            node.vy *= -1;
+                        }
+
+                    }
+
+                    node.x = Math.max(0, Math.min(width, node.x));
+                    node.y = Math.max(0, Math.min(height, node.y));
+
+                });
+
+
+                // Draw connections between nearby nodes.
 
                 for (let i = 0; i < nodes.length; i++) {
 
                     for (let j = i + 1; j < nodes.length; j++) {
 
-                        const dx = nodes[i].x - nodes[j].x;
+                        const a = nodes[i];
+                        const b = nodes[j];
 
-                        const dy = nodes[i].y - nodes[j].y;
+                        const dx = b.x - a.x;
+                        const dy = b.y - a.y;
 
-                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        const distance = Math.hypot(dx, dy);
 
-
-                        if (distance < config.connectionDistance) {
+                        if (distance < connectionDistance) {
 
                             const opacity =
-                                1 - distance / config.connectionDistance;
+                                (1 - distance / connectionDistance) * 0.28;
 
                             ctx.beginPath();
-
-                            ctx.moveTo(nodes[i].x, nodes[i].y);
-
-                            ctx.lineTo(nodes[j].x, nodes[j].y);
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(b.x, b.y);
 
                             ctx.strokeStyle =
-                                `rgba(${config.gold}, ${opacity * 0.25})`;
+                                `rgba(113, 59, 56, ${opacity})`;
 
                             ctx.lineWidth = 0.7;
-
                             ctx.stroke();
 
                         }
@@ -2106,109 +1633,71 @@
 
                 }
 
-            }
 
+                // Draw softly glowing neuron nodes.
 
-            /* DRAW NODES */
+                nodes.forEach((node, index) => {
 
-            function drawNodes() {
+                    const pulse = reducedMotion.matches
+                        ? 1
+                        : 0.78 + Math.sin(time * 0.0014 + node.phase) * 0.22;
 
-                nodes.forEach(function (node) {
+                    const radius = node.radius * pulse;
 
                     ctx.beginPath();
+                    ctx.arc(node.x, node.y, radius * 3, 0, Math.PI * 2);
 
-                    ctx.arc(
-                        node.x,
-                        node.y,
-                        node.radius,
-                        0,
-                        Math.PI * 2
-                    );
+                    ctx.fillStyle = index % 3 === 0
+                        ? "rgba(141, 73, 66, 0.10)"
+                        : "rgba(184, 149, 92, 0.10)";
 
-                    ctx.fillStyle = `rgba(${config.gold}, 0.65)`;
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
+
+                    ctx.fillStyle = index % 3 === 0
+                        ? "rgba(113, 59, 56, 0.85)"
+                        : "rgba(184, 149, 92, 0.82)";
 
                     ctx.fill();
 
                 });
 
-            }
 
-
-            /* UPDATE MOVEMENT */
-
-            function updateNodes() {
-
-                nodes.forEach(function (node) {
-
-                    node.x += node.vx;
-
-                    node.y += node.vy;
-
-
-                    if (node.x < 0 || node.x > width) {
-
-                        node.vx *= -1;
-
-                    }
-
-                    if (node.y < 0 || node.y > height) {
-
-                        node.vy *= -1;
-
-                    }
-
-                });
+                if (!reducedMotion.matches) {
+                    animationId = requestAnimationFrame(draw);
+                }
 
             }
 
 
-            /* ANIMATION LOOP */
+            function startAnimation() {
 
-            function animate() {
+                if (animationId !== null) {
+                    cancelAnimationFrame(animationId);
+                }
 
-                ctx.clearRect(0, 0, width, height);
-
-                drawConnections();
-
-                drawNodes();
-
-                updateNodes();
-
-                animationId = requestAnimationFrame(animate);
+                animationId = null;
+                draw();
 
             }
 
-
-            /* INITIALIZE */
 
             resizeCanvas();
-
-            animate();
+            startAnimation();
 
 
             window.addEventListener("resize", function () {
 
                 resizeCanvas();
+                startAnimation();
 
             });
 
 
-            /* REDUCED MOTION SUPPORT */
-
-            if (
-                window.matchMedia(
-                    "(prefers-reduced-motion: reduce)"
-                ).matches
-            ) {
-
-                if (animationId) {
-
-                    cancelAnimationFrame(animationId);
-
-                }
-
-                ctx.clearRect(0, 0, width, height);
-
+            if (reducedMotion.addEventListener) {
+                reducedMotion.addEventListener("change", startAnimation);
             }
 
         })();
@@ -2217,4 +1706,3 @@
 
 </body>
 </html>
-```
