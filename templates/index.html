@@ -7,77 +7,203 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --parchment: #eee4d1;
+            --paper: #f8f1e5;
+            --dark: #292b2b;
+            --burgundy: #713b38;
+            --wine: #8d4942;
+            --terracotta: #a9684f;
+            --gold: #b8955c;
+            --muted: #77736b;
+            --border: rgba(113, 59, 56, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f7f0e9;
-            color: #35242b;
+            background-color: var(--parchment);
+            color: var(--dark);
+            min-height: 100vh;
+            overflow-x: hidden;
             background-image:
-                linear-gradient(rgba(247, 240, 233, 0.90), rgba(247, 240, 233, 0.95)),
+                linear-gradient(
+                    rgba(238, 228, 209, 0.91),
+                    rgba(238, 228, 209, 0.94)
+                ),
                 url('https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=1974&auto=format&fit=crop');
             background-size: cover;
             background-attachment: fixed;
             background-position: center;
-            min-height: 100vh;
         }
 
+        /* NAVIGATION */
+
+        .navbar {
+            background: rgba(248, 241, 229, 0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.45rem;
+            color: var(--burgundy) !important;
+            letter-spacing: 2px;
+        }
+
+        .navbar-brand i {
+            color: var(--gold);
+        }
+
+        .nav-link {
+            color: #49413b !important;
+            margin-left: 1rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--wine) !important;
+        }
+
+        .navbar-toggler {
+            border-color: var(--gold);
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(0.5);
+        }
+
+        /* HERO */
+
         .header-section {
-            padding: 7rem 0 3rem;
+            padding: 9rem 0 4rem;
             text-align: center;
             position: relative;
         }
 
+        .hero-label {
+            color: var(--terracotta);
+            font-family: 'Cinzel', serif;
+            letter-spacing: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
         .header-section h1 {
-            font-family: 'Orbitron', sans-serif;
+            font-family: 'Cinzel', serif;
             font-weight: 700;
-            font-size: clamp(2.2rem, 6vw, 3.5rem);
-            background: linear-gradient(to right, #641b35, #8f3b59, #b56b85);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 30px rgba(100, 27, 53, 0.18);
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            color: var(--burgundy);
+            letter-spacing: 7px;
             margin-bottom: 1rem;
+            text-shadow: 2px 3px 0 rgba(184, 149, 92, 0.15);
+        }
+
+        .hero-divider {
+            width: 100px;
+            height: 2px;
+            background: var(--gold);
+            margin: 1.5rem auto;
         }
 
         .header-section .lead {
-            font-size: 1.15rem;
-            color: #78636c;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 3vw, 1.6rem);
+            color: #62534a;
         }
 
+        .header-section .hero-description {
+            color: var(--muted);
+            font-size: 0.95rem;
+            max-width: 600px;
+            margin: 1rem auto 0;
+            line-height: 1.8;
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-heading .eyebrow {
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            color: var(--terracotta);
+            margin-bottom: 0.7rem;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            color: var(--burgundy);
+            font-weight: 600;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* CARDS */
+
         .card {
-            background: rgba(255, 250, 246, 0.86);
+            background: rgba(248, 241, 229, 0.91);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(100, 27, 53, 0.16);
-            border-radius: 20px;
-            box-shadow: 0 25px 50px -12px rgba(75, 20, 41, 0.16);
-            transition: border-color 0.3s ease;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(64, 45, 35, 0.09);
+            transition: all 0.3s ease;
+            overflow: hidden;
         }
 
         .card:hover {
-            border-color: rgba(100, 27, 53, 0.42);
+            border-color: rgba(184, 149, 92, 0.55);
+            box-shadow: 0 18px 40px rgba(64, 45, 35, 0.13);
         }
 
         .card-header {
-            background: rgba(100, 27, 53, 0.06);
-            border-bottom: 1px solid rgba(100, 27, 53, 0.14);
-            color: #641b35;
-            font-family: 'Orbitron', sans-serif;
-            letter-spacing: 1px;
+            background: rgba(113, 59, 56, 0.07);
+            border-bottom: 1px solid var(--border);
+            color: var(--burgundy);
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            font-size: 0.9rem;
+            font-size: 0.83rem;
+            font-weight: 600;
+            padding: 1.1rem;
         }
+
+        /* IMAGE PREVIEWS */
 
         .preview-image {
             width: 100%;
             height: 300px;
-            background-color: #f1e5e7;
-            border: 2px dashed #cbaab5;
-            border-radius: 10px;
+            background-color: rgba(184, 149, 92, 0.08);
+            border: 2px dashed rgba(141, 73, 66, 0.35);
+            border-radius: 5px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #856b75;
+            color: var(--muted);
+            font-family: 'Playfair Display', serif;
             font-size: 1.1rem;
             overflow: hidden;
         }
@@ -88,33 +214,68 @@
             object-fit: contain;
         }
 
-        .btn-primary {
-            background: linear-gradient(135deg, #641b35, #7b1e3f);
+        .form-control {
+            background-color: #fffaf1;
+            border: 1px solid rgba(113, 59, 56, 0.25);
+            color: var(--dark);
+            border-radius: 4px;
+        }
+
+        .form-control:focus {
+            background-color: #fffaf1;
+            border-color: var(--gold);
+            color: var(--dark);
+            box-shadow: 0 0 0 0.2rem rgba(184, 149, 92, 0.16);
+        }
+
+        .form-control::file-selector-button {
+            background-color: #e9d9c3;
+            color: var(--burgundy);
             border: none;
-            padding: 14px 35px;
-            font-size: 1.05rem;
-            font-family: 'Orbitron', sans-serif;
-            border-radius: 50px;
+            padding: 0.375rem 0.75rem;
+            margin-right: 0.75rem;
+            border-radius: 3px;
+        }
+
+        /* BUTTONS */
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--burgundy), var(--wine));
+            border: 1px solid var(--gold);
+            padding: 14px 38px;
+            font-size: 0.95rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            border-radius: 4px;
             transition: all 0.3s;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            box-shadow: 0 10px 20px -10px rgba(100, 27, 53, 0.45);
+            letter-spacing: 2px;
+            color: #fff8ec;
+            box-shadow: 0 8px 20px rgba(113, 59, 56, 0.2);
         }
 
         .btn-primary:hover {
-            background: linear-gradient(135deg, #4a1429, #641b35);
+            background: linear-gradient(135deg, #592d2c, var(--burgundy));
             transform: translateY(-2px);
-            box-shadow: 0 15px 30px -10px rgba(100, 27, 53, 0.55);
+            color: white;
+            border-color: var(--gold);
+            box-shadow: 0 12px 25px rgba(113, 59, 56, 0.3);
         }
 
         .btn-glow {
-            animation: glowing 2s infinite;
+            animation: glowing 2.5s infinite;
         }
 
         @keyframes glowing {
-            0%, 100% { box-shadow: 0 0 5px #7b1e3f; }
-            50% { box-shadow: 0 0 20px #7b1e3f, 0 0 10px #b56b85; }
+            0%, 100% {
+                box-shadow: 0 0 5px rgba(141, 73, 66, 0.25);
+            }
+            50% {
+                box-shadow: 0 0 16px rgba(184, 149, 92, 0.35);
+            }
         }
+
+        /* ALPHA SLIDER */
 
         .range-wrap {
             position: relative;
@@ -127,11 +288,11 @@
             appearance: none;
             -webkit-appearance: none;
             width: 100%;
-            height: 12px;
-            background: rgba(100, 27, 53, 0.12);
+            height: 10px;
+            background: rgba(113, 59, 56, 0.12);
             border-radius: 15px;
             outline: none;
-            border: 1px solid rgba(100, 27, 53, 0.15);
+            border: 1px solid var(--border);
         }
 
         #alphaRange::-webkit-slider-thumb {
@@ -140,20 +301,19 @@
             height: 24px;
             width: 24px;
             border-radius: 50%;
-            background: #fffaf6;
+            background: var(--paper);
             cursor: pointer;
-            box-shadow: 0 0 10px #b56b85, 0 0 20px #8f3b59;
-            border: 3px solid #f1e5e7;
+            box-shadow: 0 0 8px rgba(184, 149, 92, 0.5);
+            border: 3px solid var(--gold);
         }
 
         #alphaRange::-moz-range-thumb {
             height: 20px;
             width: 20px;
             border-radius: 50%;
-            background: #fffaf6;
+            background: var(--paper);
             cursor: pointer;
-            border: 3px solid #f1e5e7;
-            box-shadow: 0 0 10px #b56b85;
+            border: 3px solid var(--gold);
         }
 
         .range-value {
@@ -161,113 +321,21 @@
             top: -40px;
             left: 50%;
             transform: translateX(-50%);
-            background: linear-gradient(135deg, #641b35, #7b1e3f);
+            background: var(--burgundy);
             color: white;
             padding: 4px 12px;
-            border-radius: 15px;
-            font-family: 'Orbitron', sans-serif;
+            border-radius: 3px;
+            font-family: 'Cinzel', serif;
             font-size: 0.85rem;
             white-space: nowrap;
         }
 
-        .form-control {
-            background-color: #fffaf6;
-            border: 1px solid #d8c2c9;
-            color: #35242b;
-        }
-
-        .form-control:focus {
-            background-color: #fffaf6;
-            border-color: #8f3b59;
-            color: #35242b;
-            box-shadow: 0 0 0 0.25rem rgba(143, 59, 89, 0.18);
-        }
-
-        .form-control::file-selector-button {
-            background-color: #ead5dc;
-            color: #641b35;
-            border: none;
-            padding: 0.375rem 0.75rem;
-            margin-right: 0.75rem;
-            border-radius: 0.25rem;
-        }
-
-        .navbar {
-            background: rgba(255, 250, 246, 0.92);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(100, 27, 53, 0.12);
-        }
-
-        .navbar-brand {
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 700;
-            font-size: 1.4rem;
-            background: linear-gradient(to right, #641b35, #b56b85);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-link {
-            color: #35242b !important;
-            margin-left: 1rem;
-            transition: color 0.3s;
-        }
-
-        .nav-link:hover {
-            color: #8f3b59 !important;
-        }
-
-        .footer-section {
-            background: rgba(65, 19, 36, 0.97);
-            border-top: 1px solid rgba(100, 27, 53, 0.15);
-            padding: 3rem 0 2rem;
-            margin-top: 5rem;
-            color: #ead5dc;
-            position: relative;
-            z-index: 1;
-        }
-
-        .footer-section h5 {
-            color: #fffaf6;
-            font-family: 'Orbitron', sans-serif;
-            margin-bottom: 1.25rem;
-            font-size: 1rem;
-        }
-
-        .footer-link {
-            color: #ead5dc;
-            text-decoration: none;
-            transition: color 0.3s;
-            display: block;
-            margin-bottom: 0.8rem;
-            overflow-wrap: anywhere;
-        }
-
-        .footer-link:hover {
-            color: #e6a9bd;
-        }
-
-        .social-icon {
-            width: 40px;
-            height: 40px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(255, 250, 246, 0.10);
-            border-radius: 50%;
-            color: #fffaf6;
-            transition: all 0.3s;
-            text-decoration: none;
-        }
-
-        .social-icon:hover {
-            background: #8f3b59;
-            color: white;
-        }
+        /* EXAMPLES */
 
         .examples-section,
-        .how-section {
-            margin-top: 4rem;
+        .how-section,
+        .tech-section {
+            margin-top: 5rem;
             position: relative;
             z-index: 1;
         }
@@ -276,9 +344,9 @@
             width: 100%;
             height: 220px;
             object-fit: contain;
-            border-radius: 10px;
-            border: 1px solid rgba(100, 27, 53, 0.15);
-            background: rgba(255, 250, 246, 0.8);
+            border-radius: 5px;
+            border: 1px solid var(--border);
+            background: rgba(238, 228, 209, 0.7);
         }
 
         .example-flow {
@@ -286,9 +354,9 @@
             align-items: center;
             gap: 1.5rem;
             padding: 1.25rem;
-            border-radius: 18px;
-            background: rgba(100, 27, 53, 0.045);
-            border: 1px solid rgba(100, 27, 53, 0.12);
+            border-radius: 6px;
+            background: rgba(113, 59, 56, 0.035);
+            border: 1px solid var(--border);
         }
 
         .example-inputs {
@@ -302,59 +370,98 @@
         }
 
         .example-role {
-            font-size: 0.82rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            color: #78636c;
-            margin-bottom: 0.45rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--terracotta);
+            margin-bottom: 0.6rem;
             text-transform: uppercase;
             text-align: center;
+            font-family: 'Cinzel', serif;
         }
 
         .example-arrow {
-            color: #8f3b59;
-            font-size: 1.75rem;
-            font-weight: 700;
+            color: var(--gold);
+            font-size: 1.8rem;
         }
 
-        .how-section .card-body {
-            padding: 1rem;
-        }
+        /* HOW IT WORKS */
 
         .how-card {
-            padding: 1rem;
+            padding: 1.4rem;
             height: 100%;
-            background: rgba(255, 250, 246, 0.8);
-            border: 1px solid rgba(100, 27, 53, 0.13);
-            border-radius: 14px;
-            transition: border-color 0.25s ease, transform 0.25s ease;
+            background: rgba(255, 250, 241, 0.75);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            transition: all 0.25s ease;
         }
 
         .how-card:hover {
-            border-color: rgba(143, 59, 89, 0.55);
-            transform: translateY(-3px);
+            border-color: var(--gold);
+            transform: translateY(-4px);
         }
 
         .how-number {
-            color: #8f3b59;
-            font-family: 'Orbitron', sans-serif;
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
             font-size: 0.8rem;
-            margin-bottom: 0.4rem;
-            letter-spacing: 0.08em;
+            margin-bottom: 0.7rem;
+            letter-spacing: 2px;
         }
 
         .how-card h5 {
-            color: #641b35;
-            font-size: 0.92rem;
-            margin-bottom: 0.4rem;
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            margin-bottom: 0.6rem;
         }
 
         .how-card p {
-            color: #78636c;
-            font-size: 0.8rem;
-            line-height: 1.5;
+            color: var(--muted);
+            font-size: 0.85rem;
+            line-height: 1.7;
             margin-bottom: 0;
         }
+
+        /* TECH STACK */
+
+        .tech-card {
+            height: 100%;
+            padding: 2rem 1rem;
+            text-align: center;
+            background: rgba(248, 241, 229, 0.88);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 12px 25px rgba(64, 45, 35, 0.1);
+        }
+
+        .tech-card i {
+            font-size: 2.5rem;
+            color: var(--terracotta);
+            margin-bottom: 1rem;
+        }
+
+        .tech-card h5 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            color: var(--burgundy);
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-card p {
+            color: var(--muted);
+            font-size: 0.8rem;
+            margin-bottom: 0;
+        }
+
+        /* NEURAL ANIMATION - PRESERVED */
 
         #neuralCanvas {
             position: fixed;
@@ -379,10 +486,39 @@
             z-index: 100;
         }
 
+        /* DECORATIVE ORBS */
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 0;
+            opacity: 0.13;
+            pointer-events: none;
+        }
+
+        .orb-1 {
+            top: -10%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--terracotta), transparent 70%);
+        }
+
+        .orb-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--gold), transparent 70%);
+        }
+
+        /* LOADER */
+
         .loader-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(65, 19, 36, 0.94);
+            background: rgba(41, 43, 43, 0.95);
             backdrop-filter: blur(5px);
             z-index: 9999;
             display: flex;
@@ -392,7 +528,7 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.3s ease;
-            color: #fffaf6;
+            color: var(--paper);
         }
 
         .loader-overlay.active {
@@ -404,49 +540,102 @@
             width: 75px;
             height: 75px;
             border: 4px solid transparent;
-            border-top: 4px solid #e6a9bd;
-            border-right: 4px solid #8f3b59;
+            border-top: 4px solid var(--gold);
+            border-right: 4px solid var(--wine);
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
 
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
 
-        .orb {
-            position: fixed;
+        /* FOOTER */
+
+        .footer-section {
+            background: rgba(41, 43, 43, 0.97);
+            border-top: 2px solid var(--gold);
+            padding: 4rem 0 2rem;
+            margin-top: 6rem;
+            color: #e9dfce;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-section h5 {
+            color: #e5c99b;
+            font-family: 'Cinzel', serif;
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-link {
+            color: #d5c9b8;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            margin-bottom: 0.8rem;
+            overflow-wrap: anywhere;
+            font-size: 0.88rem;
+        }
+
+        .footer-link:hover {
+            color: var(--gold);
+        }
+
+        .social-icon {
+            width: 43px;
+            height: 43px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(248, 241, 229, 0.09);
+            border: 1px solid rgba(184, 149, 92, 0.3);
             border-radius: 50%;
-            filter: blur(100px);
-            z-index: 0;
-            opacity: 0.16;
-            pointer-events: none;
+            color: #e5c99b;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin-right: 0.65rem;
         }
 
-        .orb-1 {
-            top: -10%;
-            left: -10%;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, #8f3b59, transparent 70%);
+        .social-icon:hover {
+            background: var(--burgundy);
+            border-color: var(--gold);
+            color: white;
+            transform: translateY(-3px);
         }
 
-        .orb-2 {
-            bottom: -10%;
-            right: -10%;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, #d8a0b2, transparent 70%);
+        .footer-section .footer-description {
+            color: #c0b4a4;
+            font-size: 0.86rem;
+            line-height: 1.8;
         }
+
+        .footer-section hr {
+            border-color: rgba(184, 149, 92, 0.3);
+        }
+
+        /* ANIMATIONS */
 
         .fade-in-up {
             animation: fadeInUp 0.8s ease-out;
         }
 
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
+
+        /* RESPONSIVE */
 
         @media (max-width: 767.98px) {
             .example-flow {
@@ -458,15 +647,27 @@
             }
 
             .header-section {
-                padding-top: 6rem;
-            }
-
-            .how-card {
-                padding: 0.9rem;
+                padding-top: 7rem;
             }
 
             .preview-image {
                 height: 240px;
+            }
+
+            .header-section h1 {
+                letter-spacing: 4px;
+            }
+
+            .example-image {
+                height: 200px;
+            }
+
+            .footer-section {
+                text-align: center;
+            }
+
+            .footer-section .social-links {
+                justify-content: center;
             }
         }
 
@@ -479,7 +680,8 @@
 
             .how-card,
             .card,
-            .btn-primary {
+            .btn-primary,
+            .tech-card {
                 transition: none;
             }
         }
@@ -487,82 +689,143 @@
 </head>
 
 <body>
-    <!-- Animated background canvas -->
+
+    <!-- ANIMATED NEURAL BACKGROUND - ORIGINAL PRESERVED -->
+
     <canvas id="neuralCanvas" aria-hidden="true"></canvas>
 
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
 
     <!-- NAVBAR -->
+
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
+
             <a class="navbar-brand" href="{{ url_for('index') }}">
                 <i class="fas fa-brain me-2"></i>NeuroBrush
             </a>
 
-            <button class="navbar-toggler navbar-dark" type="button"
-                    data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                    aria-controls="navbarNav" aria-expanded="false"
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
                     aria-label="Toggle navigation">
+
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarNav">
+
                 <ul class="navbar-nav ms-auto">
+
                     <li class="nav-item">
                         <a class="nav-link" href="{{ url_for('index') }}">Home</a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link" href="#examples">Examples</a>
+                        <a class="nav-link" href="#examples">Gallery</a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link" href="#features">Features</a>
+                        <a class="nav-link" href="#features">Create Art</a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                        <a class="nav-link" href="#how-it-works">Process</a>
                     </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tech-stack">Technology</a>
+                    </li>
+
                     <li class="nav-item">
                         <a class="nav-link" href="#contact">Contact</a>
                     </li>
+
                 </ul>
+
             </div>
         </div>
     </nav>
 
     <!-- HERO -->
+
     <header class="header-section">
+
         <div class="container">
+
+            <div class="hero-label">
+                THE ART OF ARTIFICIAL INTELLIGENCE
+            </div>
+
             <h1>NEUROBRUSH</h1>
-            <p class="lead">Redefine Reality with AI-Powered Artistry</p>
-            <p class="text-secondary">
-                Transform your images using neural style transfer.
+
+            <div class="hero-divider"></div>
+
+            <p class="lead">
+                Where Deep Learning Meets Classical Art
             </p>
+
+            <p class="hero-description">
+                Transform ordinary photographs into artistic creations.
+                Blend the content of one image with the artistic style of another
+                using Neural Style Transfer.
+            </p>
+
         </div>
+
     </header>
 
     <!-- IMAGE UPLOAD AND STYLE TRANSFER -->
+
     <main class="container mb-5 fade-in-up" id="features">
+
+        <div class="section-heading">
+
+            <div class="eyebrow">CREATE SOMETHING UNIQUE</div>
+
+            <h2>Your Artistic Studio</h2>
+
+            <p>Choose your images and let artificial intelligence do the rest.</p>
+
+        </div>
+
         <form method="post" enctype="multipart/form-data" id="uploadForm">
+
             {{ form.hidden_tag() }}
 
             <div class="row g-4">
+
                 <!-- CONTENT IMAGE -->
+
                 <div class="col-md-6">
+
                     <div class="card h-100">
+
                         <div class="card-header text-center py-3">
+                            <i class="fas fa-image me-2"></i>
                             Content Image
                         </div>
 
                         <div class="card-body text-center">
+
                             <div class="preview-image mb-3" id="contentPreview">
+
                                 {% if content_image %}
+
                                     <img
                                         src="{{ url_for('send_image', filename=content_image) }}"
                                         alt="Content image"
                                     >
+
                                 {% else %}
+
                                     <span>Select Content Image</span>
+
                                 {% endif %}
+
                             </div>
 
                             {{ form.content(
@@ -570,27 +833,41 @@
                                 accept="image/png,image/jpeg",
                                 onchange="previewFile(this, 'contentPreview')"
                             ) }}
+
                         </div>
+
                     </div>
+
                 </div>
 
                 <!-- STYLE IMAGE -->
+
                 <div class="col-md-6">
+
                     <div class="card h-100">
+
                         <div class="card-header text-center py-3">
+                            <i class="fas fa-palette me-2"></i>
                             Style Reference
                         </div>
 
                         <div class="card-body text-center">
+
                             <div class="preview-image mb-3" id="stylePreview">
+
                                 {% if style_image %}
+
                                     <img
                                         src="{{ url_for('send_image', filename=style_image) }}"
                                         alt="Style reference"
                                     >
+
                                 {% else %}
+
                                     <span>Select Style Image</span>
+
                                 {% endif %}
+
                             </div>
 
                             {{ form.style(
@@ -598,24 +875,33 @@
                                 accept="image/png,image/jpeg",
                                 onchange="previewFile(this, 'stylePreview')"
                             ) }}
+
                         </div>
+
                     </div>
+
                 </div>
+
             </div>
 
             <!-- STYLE STRENGTH -->
+
             <div class="row justify-content-center mt-4">
+
                 <div class="col-md-8">
+
                     <div class="range-wrap">
+
                         <label
                             for="alphaRange"
                             class="form-label fw-bold mb-3 d-block text-center"
-                            style="font-family: 'Orbitron', sans-serif; color: #8f3b59;"
+                            style="font-family: 'Cinzel', serif; color: #713b38;"
                         >
                             STYLE STRENGTH
                         </label>
 
                         <div class="position-relative">
+
                             <div class="range-value" id="rangeValue">1.0</div>
 
                             {{ form.alpha(
@@ -626,247 +912,470 @@
                                 max="1",
                                 step="0.1"
                             ) }}
+
                         </div>
+
                     </div>
 
                     <div class="text-center mt-5">
+
                         {{ form.submit(class="btn btn-primary shadow-lg btn-glow") }}
+
                     </div>
+
                 </div>
+
             </div>
+
         </form>
 
         <!-- ERROR MESSAGE -->
+
         {% if error %}
+
             <div class="alert alert-danger mt-4 text-center" role="alert">
                 <strong>Error:</strong> {{ error }}
             </div>
+
         {% endif %}
 
         <!-- GENERATED RESULT -->
+
         {% if result_image %}
+
             <div class="row justify-content-center mt-5" id="resultSection">
+
                 <div class="col-md-8">
+
                     <div class="card border-success">
+
                         <div class="card-header text-center py-3">
-                            Stylized Result
+                            <i class="fas fa-paint-brush me-2"></i>
+                            Your Artwork
                         </div>
 
                         <div class="card-body p-0">
+
                             <img
                                 src="{{ url_for('send_image', filename=result_image) }}"
                                 class="img-fluid w-100"
                                 alt="Stylized result"
-                                style="border-radius: 0 0 20px 20px;"
+                                style="border-radius: 0 0 5px 5px;"
                             >
+
                         </div>
 
-                        <div
-                            class="card-footer text-center"
-                            style="background: transparent; border-top: none; padding-bottom: 20px;"
-                        >
+                        <div class="card-footer text-center"
+                             style="background: transparent; border-top: none; padding-bottom: 20px;">
+
                             <a
                                 href="{{ url_for('send_image', filename=result_image) }}"
                                 download
-                                class="btn btn-outline-light mt-2"
+                                class="btn btn-primary mt-2"
                             >
-                                <i class="fas fa-download me-2"></i>Download Result
+                                <i class="fas fa-download me-2"></i>
+                                Download Artwork
                             </a>
+
                         </div>
+
                     </div>
+
                 </div>
+
             </div>
+
         {% endif %}
+
     </main>
 
-    <!-- EXAMPLES -->
+    <!-- EXAMPLES / GALLERY -->
+
     <section class="container examples-section fade-in-up" id="examples">
+
+        <div class="section-heading">
+
+            <div class="eyebrow">A GLIMPSE INTO THE POSSIBILITIES</div>
+
+            <h2>Artistic Gallery</h2>
+
+            <p>See how content and artistic styles come together.</p>
+
+        </div>
+
         <div class="card">
-            <div class="card-header text-center py-3">Examples</div>
+
+            <div class="card-header text-center py-3">
+                <i class="fas fa-images me-2"></i>
+                Style Transfer Examples
+            </div>
 
             <div class="card-body">
-                <p class="text-center text-secondary mb-4">
-                    Compare content images, style references and their stylized outputs.
-                </p>
 
                 <div class="row g-4">
+
                     <div class="col-12">
+
                         <div class="example-flow">
+
                             <div class="example-inputs">
+
                                 <div>
+
                                     <div class="example-role">Content Image</div>
+
                                     <img
                                         src="{{ url_for('send_example', filename='brad_pitt.jpg') }}"
                                         alt="Example content image"
                                         class="example-image"
                                     >
+
                                 </div>
 
                                 <div>
+
                                     <div class="example-role">Style Image</div>
+
                                     <img
                                         src="{{ url_for('send_example', filename='sketch.png') }}"
                                         alt="Sketch style reference"
                                         class="example-image"
                                     >
+
                                 </div>
+
                             </div>
 
-                            <div class="example-arrow">&rarr;</div>
+                            <div class="example-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
 
                             <div class="example-output">
+
                                 <div class="example-role">Output</div>
+
                                 <img
                                     src="{{ url_for('send_example', filename='stylized_brad_pitt.jpg') }}"
                                     alt="Sketch style output"
                                     class="example-image"
                                 >
+
                             </div>
+
                         </div>
+
                     </div>
 
                     <div class="col-12">
+
                         <div class="example-flow">
+
                             <div class="example-inputs">
+
                                 <div>
+
                                     <div class="example-role">Content Image</div>
+
                                     <img
                                         src="{{ url_for('send_example', filename='brad_pitt.jpg') }}"
                                         alt="Example content image"
                                         class="example-image"
                                     >
+
                                 </div>
 
                                 <div>
+
                                     <div class="example-role">Style Image</div>
+
                                     <img
                                         src="{{ url_for('send_example', filename='picasso_seated_nude_hr.jpg') }}"
                                         alt="Painting style reference"
                                         class="example-image"
                                     >
+
                                 </div>
+
                             </div>
 
-                            <div class="example-arrow">&rarr;</div>
+                            <div class="example-arrow">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
 
                             <div class="example-output">
+
                                 <div class="example-role">Output</div>
+
                                 <img
                                     src="{{ url_for('send_example', filename='stylized_brad_pitt2.jpg') }}"
                                     alt="Painting style output"
                                     class="example-image"
                                 >
+
                             </div>
+
                         </div>
+
                     </div>
+
                 </div>
+
             </div>
+
         </div>
+
     </section>
 
     <!-- HOW IT WORKS -->
+
     <section class="container how-section fade-in-up" id="how-it-works">
+
+        <div class="section-heading">
+
+            <div class="eyebrow">BEHIND THE ARTWORK</div>
+
+            <h2>How It Works</h2>
+
+            <p>A deep learning pipeline that transforms images into art.</p>
+
+        </div>
+
         <div class="card">
-            <div class="card-header text-center py-3">How It Works</div>
 
             <div class="card-body">
+
                 <div class="row g-3">
+
                     <div class="col-md-4">
+
                         <div class="how-card">
+
                             <div class="how-number">01 / ENCODER</div>
+
                             <h5>Feature Extraction</h5>
+
                             <p>
                                 VGG extracts important features from the content
                                 and style images.
                             </p>
+
                         </div>
+
                     </div>
 
                     <div class="col-md-4">
+
                         <div class="how-card">
+
                             <div class="how-number">02 / ADAIN</div>
+
                             <h5>Style Transfer</h5>
+
                             <p>
                                 AdaIN aligns style statistics with content features.
                                 Alpha controls the strength of the effect.
                             </p>
+
                         </div>
+
                     </div>
 
                     <div class="col-md-4">
+
                         <div class="how-card">
+
                             <div class="how-number">03 / DECODER</div>
+
                             <h5>Image Reconstruction</h5>
+
                             <p>
                                 The decoder creates the final stylized image,
                                 which Flask returns to the user.
                             </p>
+
                         </div>
+
                     </div>
+
                 </div>
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- CONTACT / FOOTER -->
+    <!-- TECH STACK -->
+
+    <section class="container tech-section fade-in-up" id="tech-stack">
+
+        <div class="section-heading">
+
+            <div class="eyebrow">POWERED BY TECHNOLOGY</div>
+
+            <h2>Technology Behind NeuroBrush</h2>
+
+            <p>The tools and frameworks used to build this application.</p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-6 col-md-3">
+
+                <div class="tech-card">
+
+                    <i class="fab fa-python"></i>
+
+                    <h5>Python</h5>
+
+                    <p>Programming Language</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-6 col-md-3">
+
+                <div class="tech-card">
+
+                    <i class="fas fa-fire"></i>
+
+                    <h5>PyTorch</h5>
+
+                    <p>Deep Learning Framework</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-6 col-md-3">
+
+                <div class="tech-card">
+
+                    <i class="fab fa-aws"></i>
+
+                    <h5>AWS</h5>
+
+                    <p>Cloud Deployment</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-6 col-md-3">
+
+                <div class="tech-card">
+
+                    <i class="fas fa-flask"></i>
+
+                    <h5>Flask</h5>
+
+                    <p>Web Backend</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER / CONTACT -->
+
     <footer class="footer-section" id="contact">
+
         <div class="container">
+
             <div class="row g-4">
+
+                <!-- ABOUT -->
+
                 <div class="col-lg-4 col-md-6">
+
                     <h5>
-                        <i class="fas fa-brain me-2"></i>NeuroBrush
+                        <i class="fas fa-brain me-2"></i>
+                        NeuroBrush
                     </h5>
 
-                    <p class="mb-4">
+                    <p class="footer-description mb-4">
                         Transform ordinary images into artistic creations
-                        using neural style transfer.
+                        using Neural Style Transfer.
                     </p>
 
-                    <p class="small text-secondary">
+                    <p class="small footer-description">
                         An AI-powered image stylization project built with
                         Python, PyTorch and Flask.
                     </p>
+
                 </div>
+
+                <!-- QUICK LINKS -->
 
                 <div class="col-lg-2 col-md-6">
+
                     <h5>Quick Links</h5>
+
                     <a href="{{ url_for('index') }}" class="footer-link">Home</a>
-                    <a href="#examples" class="footer-link">Examples</a>
-                    <a href="#features" class="footer-link">Features</a>
+
+                    <a href="#examples" class="footer-link">Gallery</a>
+
+                    <a href="#features" class="footer-link">Create Art</a>
+
                     <a href="#how-it-works" class="footer-link">How It Works</a>
+
+                    <a href="#tech-stack" class="footer-link">Tech Stack</a>
+
                 </div>
 
-                <div class="col-lg-3 col-md-6">
-                    <h5>Contact Me</h5>
+                <!-- CONTACT -->
 
-                    <p class="mb-2">
-                        <i class="fas fa-user me-2"></i>Piyush Thakur
+                <div class="col-lg-3 col-md-6">
+
+                    <h5>Contact</h5>
+
+                    <p class="mb-2 footer-description">
+                        <i class="fas fa-user me-2"></i>
+                        Piyush Thakur
                     </p>
 
                     <p class="mb-2">
+
                         <i class="fas fa-envelope me-2"></i>
+
                         <a
                             href="mailto:piyushthakur1611@gmail.com"
                             class="footer-link d-inline"
                         >
                             piyushthakur1611@gmail.com
                         </a>
+
                     </p>
 
                     <p class="mb-2">
+
                         <i class="fas fa-phone me-2"></i>
+
                         <a href="tel:7719840620" class="footer-link d-inline">
                             7719840620
                         </a>
+
                     </p>
+
                 </div>
 
-                <div class="col-lg-3 col-md-6">
-                    <h5>Connect</h5>
+                <!-- SOCIAL LINKS -->
 
-                    <div class="d-flex mb-3">
+                <div class="col-lg-3 col-md-6">
+
+                    <h5>Connect With Me</h5>
+
+                    <div class="d-flex social-links mb-3">
+
+                        <!-- LINKEDIN -->
+
                         <a
-                            href="https://www.linkedin.com/feed/"
+                            href="https://www.linkedin.com/in/piyushhh-glitchh/"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="social-icon"
@@ -874,40 +1383,77 @@
                         >
                             <i class="fab fa-linkedin-in"></i>
                         </a>
+
+                        <!-- GITHUB -->
+
+                        <a
+                            href="https://github.com/piyushhh-glitch"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="social-icon"
+                            aria-label="GitHub"
+                        >
+                            <i class="fab fa-github"></i>
+                        </a>
+
+                        <!-- INSTAGRAM -->
+
+                        <a
+                            href="https://www.instagram.com/piyush_.16/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="social-icon"
+                            aria-label="Instagram"
+                        >
+                            <i class="fab fa-instagram"></i>
+                        </a>
+
                     </div>
 
-                    <p class="small text-secondary">
-                        Connect with me on LinkedIn.
+                    <p class="small footer-description">
+                        Find me on LinkedIn, GitHub and Instagram.
                     </p>
+
                 </div>
+
             </div>
 
-            <hr class="my-4" style="border-color: rgba(100,27,53,0.18);">
+            <hr class="my-4">
 
-            <div class="text-center text-secondary small">
+            <div class="text-center footer-description small">
+
                 &copy; 2026 NeuroBrush. Built by Piyush Thakur.
+
             </div>
+
         </div>
+
     </footer>
 
-        <!-- PROCESSING LOADER -->
+    <!-- PROCESSING LOADER -->
+
     <div class="loader-overlay" id="loader">
+
         <div class="cyber-spinner mb-4"></div>
 
-        <h3 style="font-family: 'Orbitron', sans-serif; letter-spacing: 2px;">
+        <h3 style="font-family: 'Cinzel', serif; letter-spacing: 2px;">
             PROCESSING
         </h3>
 
-        <p class="text-secondary">
+        <p class="footer-description">
             NeuroBrush is creating your artwork...
         </p>
+
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- IMAGE PREVIEW, SLIDER AND LOADER -->
+
     <script>
+
         function previewFile(input, previewId) {
+
             const preview = document.getElementById(previewId);
             const file = input.files && input.files[0];
 
@@ -916,77 +1462,109 @@
             if (!file) return;
 
             if (!file.type.startsWith("image/")) {
+
                 alert("Please select a valid image file.");
+
                 input.value = "";
+
                 return;
             }
 
             const reader = new FileReader();
 
             reader.addEventListener("load", function () {
+
                 preview.innerHTML = "";
 
                 const image = document.createElement("img");
+
                 image.src = reader.result;
+
                 image.alt = "Image preview";
 
                 preview.appendChild(image);
+
             });
 
             reader.addEventListener("error", function () {
+
                 alert("Could not preview this image. Please try another file.");
+
             });
 
             reader.readAsDataURL(file);
+
         }
 
+
         window.addEventListener("load", function () {
+
             const resultSection = document.getElementById("resultSection");
 
             if (resultSection) {
+
                 resultSection.scrollIntoView({
                     behavior: "smooth",
                     block: "center"
                 });
+
             }
 
             const range = document.getElementById("alphaRange");
+
             const rangeValue = document.getElementById("rangeValue");
+
             const uploadForm = document.getElementById("uploadForm");
+
             const loader = document.getElementById("loader");
 
+
             function updateRange() {
+
                 if (!range || !rangeValue) return;
 
                 const value = Number(range.value);
+
                 const min = Number(range.min || 0);
+
                 const max = Number(range.max || 1);
+
                 const percentage = max === min
                     ? 0
                     : ((value - min) * 100) / (max - min);
 
                 rangeValue.textContent = value.toFixed(1);
+
                 rangeValue.style.left =
                     `calc(${percentage}% + ${12 - percentage * 0.24}px)`;
 
                 range.style.background =
                     `linear-gradient(to right,
-                    #641b35 0%,
-                    #b56b85 ${percentage}%,
-                    rgba(100, 27, 53, 0.12) ${percentage}%,
-                    rgba(100, 27, 53, 0.12) 100%)`;
+                    #713b38 0%,
+                    #b8955c ${percentage}%,
+                    rgba(113, 59, 56, 0.12) ${percentage}%,
+                    rgba(113, 59, 56, 0.12) 100%)`;
+
             }
+
 
             if (range) {
+
                 range.addEventListener("input", updateRange);
+
                 updateRange();
+
             }
 
+
             if (uploadForm && loader) {
+
                 uploadForm.addEventListener("submit", function () {
+
                     const contentInput = uploadForm.querySelector(
                         'input[name="content"]'
                     );
+
                     const styleInput = uploadForm.querySelector(
                         'input[name="style"]'
                     );
@@ -999,39 +1577,59 @@
                     }
 
                     loader.classList.add("active");
+
                 });
+
             }
+
         });
+
     </script>
 
-    <!-- ANIMATED NEURAL NETWORK BACKGROUND -->
+
+    <!-- ANIMATED NEURAL NETWORK BACKGROUND - ORIGINAL JAVASCRIPT PRESERVED -->
+
     <script>
+
         (() => {
+
             const canvas = document.getElementById("neuralCanvas");
+
             if (!canvas) return;
 
             const ctx = canvas.getContext("2d");
+
             if (!ctx) return;
 
             let width = 0;
+
             let height = 0;
+
             let nodes = [];
+
             let animationId = null;
 
             const connectionDistance = 145;
+
             const reducedMotion = window.matchMedia(
                 "(prefers-reduced-motion: reduce)"
             );
 
+
             function resizeCanvas() {
+
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
                 width = window.innerWidth;
+
                 height = window.innerHeight;
 
                 canvas.width = Math.round(width * dpr);
+
                 canvas.height = Math.round(height * dpr);
+
                 canvas.style.width = width + "px";
+
                 canvas.style.height = height + "px";
 
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1042,64 +1640,104 @@
                 );
 
                 nodes = Array.from({ length: count }, () => ({
+
                     x: Math.random() * width,
+
                     y: Math.random() * height,
+
                     vx: (Math.random() - 0.5) * 0.32,
+
                     vy: (Math.random() - 0.5) * 0.32,
+
                     radius: Math.random() * 1.4 + 0.8,
+
                     phase: Math.random() * Math.PI * 2
+
                 }));
+
             }
 
+
             function draw(time = 0) {
+
                 ctx.clearRect(0, 0, width, height);
 
                 // Slowly move neuron nodes.
+
                 nodes.forEach(node => {
+
                     if (!reducedMotion.matches) {
+
                         node.x += node.vx;
+
                         node.y += node.vy;
 
                         if (node.x < 0 || node.x > width) {
+
                             node.vx *= -1;
+
                         }
 
                         if (node.y < 0 || node.y > height) {
+
                             node.vy *= -1;
+
                         }
+
                     }
 
                     node.x = Math.max(0, Math.min(width, node.x));
+
                     node.y = Math.max(0, Math.min(height, node.y));
+
                 });
 
+
                 // Draw connections between nearby nodes.
+
                 for (let i = 0; i < nodes.length; i++) {
+
                     for (let j = i + 1; j < nodes.length; j++) {
+
                         const a = nodes[i];
+
                         const b = nodes[j];
 
                         const dx = b.x - a.x;
+
                         const dy = b.y - a.y;
+
                         const distance = Math.hypot(dx, dy);
 
                         if (distance < connectionDistance) {
+
                             const opacity =
                                 (1 - distance / connectionDistance) * 0.28;
 
                             ctx.beginPath();
+
                             ctx.moveTo(a.x, a.y);
+
                             ctx.lineTo(b.x, b.y);
+
                             ctx.strokeStyle =
-                                `rgba(100, 27, 53, ${opacity})`;
+                                `rgba(113, 59, 56, ${opacity})`;
+
                             ctx.lineWidth = 0.7;
+
                             ctx.stroke();
+
                         }
+
                     }
+
                 }
 
+
                 // Draw softly glowing neuron nodes.
+
                 nodes.forEach((node, index) => {
+
                     const pulse = reducedMotion.matches
                         ? 1
                         : 0.78 + Math.sin(time * 0.0014 + node.phase) * 0.22;
@@ -1107,50 +1745,75 @@
                     const radius = node.radius * pulse;
 
                     ctx.beginPath();
+
                     ctx.arc(node.x, node.y, radius * 3, 0, Math.PI * 2);
 
                     ctx.fillStyle = index % 3 === 0
-                        ? "rgba(143, 59, 89, 0.10)"
-                        : "rgba(181, 107, 133, 0.10)";
+                        ? "rgba(141, 73, 66, 0.10)"
+                        : "rgba(184, 149, 92, 0.10)";
 
                     ctx.fill();
 
                     ctx.beginPath();
+
                     ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
 
                     ctx.fillStyle = index % 3 === 0
-                        ? "rgba(100, 27, 53, 0.85)"
-                        : "rgba(181, 107, 133, 0.82)";
+                        ? "rgba(113, 59, 56, 0.85)"
+                        : "rgba(184, 149, 92, 0.82)";
 
                     ctx.fill();
+
                 });
 
+
                 if (!reducedMotion.matches) {
+
                     animationId = requestAnimationFrame(draw);
+
                 }
+
             }
 
+
             function startAnimation() {
+
                 if (animationId !== null) {
+
                     cancelAnimationFrame(animationId);
+
                 }
 
                 animationId = null;
+
                 draw();
+
             }
+
 
             resizeCanvas();
+
             startAnimation();
 
+
             window.addEventListener("resize", function () {
+
                 resizeCanvas();
+
                 startAnimation();
+
             });
 
+
             if (reducedMotion.addEventListener) {
+
                 reducedMotion.addEventListener("change", startAnimation);
+
             }
+
         })();
+
     </script>
+
 </body>
 </html>
