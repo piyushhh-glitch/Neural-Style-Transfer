@@ -1,19 +1,17 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>NeuroBrush | Neural Style Transfer</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
-          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
 
@@ -25,11 +23,10 @@
             --nb-bg: #303333;
             --nb-grey: #393d3b;
             --nb-grey-light: #414644;
-            --nb-card: rgba(58, 62, 60, 0.95);
+            --nb-card: rgba(58, 62, 60, 0.96);
 
             --nb-gold: #c5a45e;
             --nb-gold-light: #dfc27f;
-            --nb-gold-soft: rgba(197, 164, 94, 0.35);
 
             --nb-parchment: #e9dbcd;
             --nb-cream: #fffaf3;
@@ -37,7 +34,7 @@
             --nb-text: #f1e8dc;
             --nb-muted: #c0b4a5;
 
-            --nb-border: rgba(197, 164, 94, 0.55);
+            --nb-border: rgba(197, 164, 94, 0.65);
         }
 
         * {
@@ -54,26 +51,33 @@
             min-height: 100vh;
 
             font-family: 'Inter', sans-serif;
-
             color: var(--nb-text);
 
-            background-color: var(--nb-bg);
+            /* Parchment to charcoal gradient */
+            background-color: #303333;
 
             background-image:
                 radial-gradient(
-                    ellipse at 15% 10%,
-                    rgba(197, 164, 94, 0.09),
+                    ellipse at 50% 0%,
+                    rgba(233, 219, 205, 0.30),
+                    transparent 55%
+                ),
+                radial-gradient(
+                    ellipse at 10% 25%,
+                    rgba(233, 219, 205, 0.13),
                     transparent 45%
                 ),
                 radial-gradient(
-                    ellipse at 85% 90%,
-                    rgba(197, 164, 94, 0.06),
+                    ellipse at 90% 65%,
+                    rgba(197, 164, 94, 0.09),
                     transparent 45%
                 ),
                 linear-gradient(
-                    135deg,
-                    #303333 0%,
-                    #373a39 50%,
+                    180deg,
+                    #e9dbcd 0%,
+                    #aaa398 18%,
+                    #555653 42%,
+                    #393d3b 70%,
                     #303333 100%
                 );
 
@@ -101,7 +105,6 @@
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 
             padding: 15px 0;
-
             z-index: 100;
         }
 
@@ -140,7 +143,7 @@
         }
 
         /* =========================================
-           HERO SECTION
+           HERO
         ========================================= */
 
         .header-section {
@@ -154,13 +157,13 @@
             font-family: 'Cinzel', serif;
             font-weight: 700;
 
-            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-size: clamp(2.8rem, 6vw, 4.3rem);
 
             background: linear-gradient(
                 100deg,
-                #dfc27f,
-                #c5a45e,
-                #f0dba7
+                #5c4227,
+                #9a713c,
+                #c5a45e
             );
 
             -webkit-background-clip: text;
@@ -168,22 +171,20 @@
             -webkit-text-fill-color: transparent;
 
             margin-bottom: 1rem;
-
-            text-shadow: 0 12px 35px rgba(197, 164, 94, 0.12);
         }
 
         .header-section .lead {
             font-family: 'Playfair Display', serif;
             font-size: 1.3rem;
-            color: var(--nb-parchment);
+            color: #4d4035;
         }
 
         .header-section p {
-            color: var(--nb-muted);
+            color: #55483c;
         }
 
         /* =========================================
-           CARDS
+           MAIN CARDS
         ========================================= */
 
         .card {
@@ -221,13 +222,14 @@
 
             font-family: 'Cinzel', serif;
 
-            font-weight: 600;
+            font-size: 1.3rem;
+            font-weight: 700;
 
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
 
             text-transform: uppercase;
 
-            font-size: 0.9rem;
+            padding: 18px !important;
         }
 
         .card-body,
@@ -236,7 +238,7 @@
         }
 
         /* =========================================
-           IMAGE PREVIEW / UPLOAD
+           IMAGE UPLOAD
         ========================================= */
 
         .preview-image {
@@ -252,7 +254,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-
             flex-direction: column;
 
             color: var(--nb-parchment);
@@ -268,7 +269,6 @@
 
         .preview-image:hover {
             border-color: var(--nb-gold-light);
-
             background: #414543;
 
             box-shadow: 0 0 18px rgba(197, 164, 94, 0.15);
@@ -276,7 +276,6 @@
 
         .preview-image.drag-over {
             border: 2px solid var(--nb-gold-light);
-
             background: #494a43;
 
             box-shadow:
@@ -310,15 +309,12 @@
 
         .form-control {
             background-color: #414543;
-
             color: var(--nb-text);
-
             border: 1px solid var(--nb-border);
         }
 
         .form-control:focus {
             background-color: #414543;
-
             color: var(--nb-text);
 
             border-color: var(--nb-gold-light);
@@ -328,13 +324,10 @@
 
         .form-control::file-selector-button {
             background: var(--nb-gold);
-
             color: #303333;
 
             border: none;
-
             padding: 0.375rem 0.75rem;
-
             margin-right: 0.75rem;
 
             font-weight: 600;
@@ -345,7 +338,7 @@
         }
 
         /* =========================================
-           PRIMARY BUTTON
+           BUTTON
         ========================================= */
 
         .btn-primary {
@@ -384,7 +377,6 @@
             );
 
             color: #242727;
-
             transform: translateY(-2px);
         }
 
@@ -423,7 +415,6 @@
             background: #414543;
 
             border-radius: 15px;
-
             outline: none;
 
             border: 1px solid var(--nb-gold);
@@ -483,7 +474,6 @@
             border-radius: 15px;
 
             font-family: 'Cinzel', serif;
-
             font-size: 0.85rem;
 
             white-space: nowrap;
@@ -494,19 +484,16 @@
         ========================================= */
 
         .examples-section,
-        .how-section {
-            margin-top: 4rem;
-
+        .how-section,
+        .tech-section {
+            margin-top: 5rem;
             position: relative;
-
             z-index: 1;
         }
 
         .example-flow {
             display: flex;
-
             align-items: center;
-
             gap: 1.5rem;
 
             padding: 1.25rem;
@@ -520,9 +507,7 @@
 
         .example-inputs {
             flex: 1;
-
             display: grid;
-
             gap: 1rem;
         }
 
@@ -532,7 +517,6 @@
 
         .example-image {
             width: 100%;
-
             height: 220px;
 
             object-fit: contain;
@@ -546,9 +530,7 @@
 
         .example-role {
             font-size: 0.82rem;
-
             font-weight: 700;
-
             letter-spacing: 0.08em;
 
             color: var(--nb-gold-light);
@@ -556,15 +538,12 @@
             margin-bottom: 0.45rem;
 
             text-transform: uppercase;
-
             text-align: center;
         }
 
         .example-arrow {
             color: var(--nb-gold-light);
-
             font-size: 1.75rem;
-
             font-weight: 700;
         }
 
@@ -578,7 +557,6 @@
 
         .how-card {
             padding: 1.25rem;
-
             height: 100%;
 
             background: #383c3a;
@@ -592,7 +570,6 @@
 
         .how-card:hover {
             border-color: var(--nb-gold-light);
-
             transform: translateY(-3px);
         }
 
@@ -602,7 +579,6 @@
             font-family: 'Cinzel', serif;
 
             font-size: 0.8rem;
-
             margin-bottom: 0.5rem;
 
             letter-spacing: 0.08em;
@@ -610,19 +586,14 @@
 
         .how-card h5 {
             color: var(--nb-parchment);
-
-            font-size: 1rem;
-
+            font-size: 1.15rem;
             margin-bottom: 0.5rem;
         }
 
         .how-card p {
             color: var(--nb-muted);
-
             font-size: 0.85rem;
-
             line-height: 1.6;
-
             margin-bottom: 0;
         }
 
@@ -630,12 +601,8 @@
            TECH STACK
         ========================================= */
 
-        .tech-section {
-            margin-top: 4rem;
-
-            position: relative;
-
-            z-index: 1;
+        .tech-section .card-body {
+            padding: 1.5rem;
         }
 
         .tech-card {
@@ -656,7 +623,6 @@
 
         .tech-card:hover {
             border-color: var(--nb-gold-light);
-
             transform: translateY(-5px);
 
             box-shadow: 0 10px 25px rgba(197, 164, 94, 0.12);
@@ -664,17 +630,13 @@
 
         .tech-card i {
             font-size: 2rem;
-
             color: var(--nb-gold-light);
-
             margin-bottom: 12px;
         }
 
         .tech-card h5 {
             color: var(--nb-parchment);
-
-            font-size: 1rem;
-
+            font-size: 1.1rem;
             margin: 0;
         }
 
@@ -694,7 +656,6 @@
             color: var(--nb-muted);
 
             position: relative;
-
             z-index: 1;
         }
 
@@ -704,19 +665,16 @@
             font-family: 'Cinzel', serif;
 
             margin-bottom: 1.25rem;
-
             font-size: 1rem;
         }
 
         .footer-link {
             color: var(--nb-muted);
-
             text-decoration: none;
 
             transition: color 0.3s;
 
             display: block;
-
             margin-bottom: 0.8rem;
 
             overflow-wrap: anywhere;
@@ -731,7 +689,6 @@
             height: 42px;
 
             display: inline-flex;
-
             align-items: center;
             justify-content: center;
 
@@ -752,26 +709,22 @@
 
         .social-icon:hover {
             background: var(--nb-gold);
-
             color: #303333;
-
             transform: translateY(-3px);
         }
 
         /* =========================================
-           NEURAL NETWORK BACKGROUND
+           NEURAL NETWORK CANVAS
         ========================================= */
 
         #neuralCanvas {
             position: fixed;
-
             inset: 0;
 
             width: 100%;
             height: 100%;
 
             z-index: 0;
-
             pointer-events: none;
 
             opacity: 0.42;
@@ -796,7 +749,6 @@
 
         .loader-overlay {
             position: fixed;
-
             inset: 0;
 
             background: rgba(40, 43, 42, 0.96);
@@ -806,14 +758,11 @@
             z-index: 9999;
 
             display: flex;
-
             align-items: center;
             justify-content: center;
-
             flex-direction: column;
 
             opacity: 0;
-
             pointer-events: none;
 
             transition: opacity 0.3s ease;
@@ -831,7 +780,6 @@
             border: 4px solid transparent;
 
             border-top: 4px solid var(--nb-gold);
-
             border-right: 4px solid var(--nb-gold-light);
 
             border-radius: 50%;
@@ -851,13 +799,11 @@
 
         .orb {
             position: fixed;
-
             border-radius: 50%;
 
             filter: blur(100px);
 
             z-index: 0;
-
             opacity: 0.15;
 
             pointer-events: none;
@@ -912,7 +858,7 @@
         }
 
         /* =========================================
-           RESPONSIVE DESIGN
+           RESPONSIVE
         ========================================= */
 
         @media (max-width: 767.98px) {
@@ -935,6 +881,10 @@
 
             .how-card {
                 padding: 1rem;
+            }
+
+            .card-header {
+                font-size: 1.1rem !important;
             }
 
         }
@@ -967,9 +917,7 @@
     <div class="orb orb-2"></div>
 
 
-    <!-- =========================================
-         NAVBAR
-    ========================================= -->
+    <!-- NAVBAR -->
 
     <nav class="navbar navbar-expand-lg fixed-top">
 
@@ -1028,9 +976,7 @@
     </nav>
 
 
-    <!-- =========================================
-         HERO
-    ========================================= -->
+    <!-- HERO -->
 
     <header class="header-section">
 
@@ -1051,9 +997,7 @@
     </header>
 
 
-    <!-- =========================================
-         IMAGE UPLOAD
-    ========================================= -->
+    <!-- IMAGE UPLOAD -->
 
     <main class="container mb-5 fade-in-up" id="features">
 
@@ -1091,7 +1035,6 @@
 
                                     <span>
                                         <i class="fas fa-cloud-upload-alt upload-icon d-block"></i>
-
                                         Drop Content Image Here
 
                                         <small class="upload-hint d-block">
@@ -1142,7 +1085,6 @@
 
                                     <span>
                                         <i class="fas fa-cloud-upload-alt upload-icon d-block"></i>
-
                                         Drop Style Image Here
 
                                         <small class="upload-hint d-block">
@@ -1266,10 +1208,8 @@
                                 download
                                 class="btn btn-primary mt-2"
                             >
-
                                 <i class="fas fa-download me-2"></i>
                                 Download Result
-
                             </a>
 
                         </div>
@@ -1285,9 +1225,7 @@
     </main>
 
 
-    <!-- =========================================
-         EXAMPLES
-    ========================================= -->
+    <!-- EXAMPLES -->
 
     <section class="container examples-section fade-in-up"
              id="examples">
@@ -1301,9 +1239,7 @@
             <div class="card-body">
 
                 <p class="text-center mb-4" style="color: var(--nb-muted);">
-
                     Compare content images, style references and their stylized outputs.
-
                 </p>
 
                 <div class="row g-4">
@@ -1346,9 +1282,7 @@
 
                             </div>
 
-                            <div class="example-arrow">
-                                &rarr;
-                            </div>
+                            <div class="example-arrow">&rarr;</div>
 
                             <div class="example-output">
 
@@ -1407,9 +1341,7 @@
 
                             </div>
 
-                            <div class="example-arrow">
-                                &rarr;
-                            </div>
+                            <div class="example-arrow">&rarr;</div>
 
                             <div class="example-output">
 
@@ -1438,9 +1370,7 @@
     </section>
 
 
-    <!-- =========================================
-         HOW IT WORKS
-    ========================================= -->
+    <!-- HOW IT WORKS -->
 
     <section class="container how-section fade-in-up"
              id="how-it-works">
@@ -1474,7 +1404,6 @@
 
                     </div>
 
-
                     <div class="col-md-4">
 
                         <div class="how-card">
@@ -1493,7 +1422,6 @@
                         </div>
 
                     </div>
-
 
                     <div class="col-md-4">
 
@@ -1523,9 +1451,7 @@
     </section>
 
 
-    <!-- =========================================
-         TECH STACK
-    ========================================= -->
+    <!-- TECH STACK -->
 
     <section class="container tech-section fade-in-up"
              id="tech-stack">
@@ -1552,7 +1478,6 @@
 
                     </div>
 
-
                     <div class="col-6 col-md-3">
 
                         <div class="tech-card">
@@ -1565,7 +1490,6 @@
 
                     </div>
 
-
                     <div class="col-6 col-md-3">
 
                         <div class="tech-card">
@@ -1577,7 +1501,6 @@
                         </div>
 
                     </div>
-
 
                     <div class="col-6 col-md-3">
 
@@ -1600,9 +1523,7 @@
     </section>
 
 
-    <!-- =========================================
-         FOOTER
-    ========================================= -->
+    <!-- FOOTER -->
 
     <footer class="footer-section" id="contact">
 
@@ -1610,7 +1531,7 @@
 
             <div class="row g-4">
 
-                <!-- PROJECT INFORMATION -->
+                <!-- PROJECT -->
 
                 <div class="col-lg-4 col-md-6">
 
@@ -1620,17 +1541,13 @@
                     </h5>
 
                     <p class="mb-4">
-
                         Transform ordinary images into artistic creations
                         using neural style transfer.
-
                     </p>
 
                     <p class="small">
-
                         An AI-powered image stylization project built with
                         Python, PyTorch, AWS and Flask.
-
                     </p>
 
                 </div>
@@ -1710,7 +1627,6 @@
                             <i class="fab fa-github"></i>
                         </a>
 
-
                         <a
                             href="https://www.linkedin.com/in/piyushhh-glitchh/"
                             target="_blank"
@@ -1720,7 +1636,6 @@
                         >
                             <i class="fab fa-linkedin-in"></i>
                         </a>
-
 
                         <a
                             href="https://www.instagram.com/piyush_.16/"
@@ -1742,15 +1657,11 @@
 
             </div>
 
-
             <hr class="my-4"
                 style="border-color: rgba(197, 164, 94, 0.4);">
 
-
             <div class="text-center small">
-
                 &copy; 2026 NeuroBrush. Built by Piyush Thakur.
-
             </div>
 
         </div>
@@ -1758,9 +1669,7 @@
     </footer>
 
 
-    <!-- =========================================
-         PROCESSING LOADER
-    ========================================= -->
+    <!-- PROCESSING LOADER -->
 
     <div class="loader-overlay" id="loader">
 
@@ -1777,18 +1686,18 @@
     </div>
 
 
-    <!-- =========================================
-         JAVASCRIPT
-    ========================================= -->
+    <!-- JAVASCRIPT LIBRARY -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 
-    <!-- IMAGE PREVIEW, SLIDER AND LOADER -->
+    <!-- IMAGE PREVIEW, DRAG DROP, SLIDER AND LOADER -->
 
     <script>
 
-        /* IMAGE PREVIEW */
+        /* =========================================
+           IMAGE PREVIEW
+        ========================================= */
 
         function previewFile(input, previewId) {
 
@@ -1834,7 +1743,9 @@
         }
 
 
-        /* DRAG AND DROP */
+        /* =========================================
+           DRAG AND DROP UPLOAD
+        ========================================= */
 
         document.addEventListener("DOMContentLoaded", function () {
 
@@ -1851,7 +1762,6 @@
                 }
 
             ];
-
 
             uploadAreas.forEach(function (area) {
 
@@ -1873,7 +1783,7 @@
                 });
 
 
-                /* PREVENT DEFAULT DRAG BEHAVIOUR */
+                /* PREVENT DEFAULT BROWSER BEHAVIOUR */
 
                 [
                     "dragenter",
@@ -1951,7 +1861,9 @@
         });
 
 
-        /* PAGE LOAD */
+        /* =========================================
+           PAGE LOAD AND ALPHA SLIDER
+        ========================================= */
 
         window.addEventListener("load", function () {
 
@@ -1969,8 +1881,6 @@
 
             }
 
-
-            /* ALPHA SLIDER */
 
             const range = document.getElementById("alphaRange");
 
@@ -2136,7 +2046,6 @@
                     Math.max(25, Math.floor(width / 18))
                 );
 
-
                 for (let i = 0; i < count; i++) {
 
                     nodes.push({
@@ -2178,13 +2087,11 @@
                             const opacity =
                                 1 - distance / config.connectionDistance;
 
-
                             ctx.beginPath();
 
                             ctx.moveTo(nodes[i].x, nodes[i].y);
 
                             ctx.lineTo(nodes[j].x, nodes[j].y);
-
 
                             ctx.strokeStyle =
                                 `rgba(${config.gold}, ${opacity * 0.25})`;
@@ -2217,7 +2124,6 @@
                         0,
                         Math.PI * 2
                     );
-
 
                     ctx.fillStyle = `rgba(${config.gold}, 0.65)`;
 
@@ -2310,5 +2216,5 @@
     </script>
 
 </body>
-
 </html>
+```
