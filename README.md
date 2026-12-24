@@ -213,6 +213,8 @@ The technique adapts content feature statistics to match the style feature stati
                        v
                 Stylized Image
 
+```
+
 ---
 
 ## 🛠️ Technology Stack
